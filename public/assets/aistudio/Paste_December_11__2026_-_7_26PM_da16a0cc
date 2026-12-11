@@ -1,0 +1,1637 @@
+# PROJECT MASTER DOCUMENTATION
+# JOB MARKET INTELLIGENCE
+## Global & Bangladesh Career Analytics Platform
+
+**Project Type:** Full-Stack Interactive Web Application  
+**Main Purpose:** Data Analytics, Job Market Research, Career Intelligence  
+**Target Users:** Students, Job Seekers, Researchers, Recruiters, Career Analysts  
+**Primary Region:** Bangladesh  
+**Additional Regions:** USA, UK, Germany, Canada, Australia, India  
+**Development Environment:** Google Antigravity  
+**Main Requirement:** A fully functional, professional, responsive web application using real data and free or free-tier APIs wherever available.
+
+---
+
+# 1. MASTER DEVELOPMENT INSTRUCTION
+
+Act as a senior full-stack developer, software architect, data engineer, data analyst, UI/UX designer, database engineer, and QA tester.
+
+Your task is to plan, design, develop, test, and prepare a complete production-quality web application called:
+
+**Job Market Intelligence – Global & Bangladesh Career Analytics Platform**
+
+This must be a real, interactive, working web application. It must not be a static website, a simple dashboard mockup, a frontend-only demo, or a collection of charts with hardcoded values.
+
+Build the entire application with a professional user interface, functional navigation, real data integration, data processing, interactive visualizations, working filters, search, database functionality, and downloadable reports.
+
+The application should help users understand:
+
+- Which jobs are in demand.
+- Which countries offer opportunities in different career fields.
+- Which technical and professional skills employers request.
+- How salaries differ across occupations and countries.
+- Which industries are growing.
+- Which skills a person should develop for a selected career.
+- How the job market changes over time.
+- How Bangladesh compares with international job markets.
+
+**Critical instruction:** Do not attempt to complete the project by creating only a frontend. Build the frontend, backend, database, data integration, analytics, and testing components together.
+
+Before implementation:
+1. Inspect the project workspace.
+2. Create a detailed implementation plan.
+3. Verify the documentation, availability, usage restrictions, and free-tier limitations of every external API.
+4. Select the most reliable architecture.
+5. Create a project structure and database design.
+6. Implement the application in manageable phases.
+7. Test every major feature before moving to the next phase.
+
+Do not stop after producing a plan. Continue with implementation and verification.
+
+---
+
+# 2. PROJECT OBJECTIVES
+
+The application must achieve these objectives:
+
+1. Collect job-market information from legitimate public APIs and downloadable datasets.
+2. Analyze job demand across different countries, industries, and occupations.
+3. Identify the most requested skills in job advertisements.
+4. Analyze salary information where reliable salary data is available.
+5. Compare job opportunities between Bangladesh and other countries.
+6. Display historical employment and labor-market indicators.
+7. Allow users to search, filter, compare, and explore job-market data.
+8. Provide a career skills analyzer that compares a selected career with its required skills.
+9. Present useful analytical insights through interactive charts and visualizations.
+10. Allow users to export filtered data and analytical results.
+11. Maintain data quality, source attribution, and transparency.
+12. Provide a professional portfolio project suitable for GitHub and future Data Analyst job applications.
+
+---
+
+# 3. REQUIRED TECHNOLOGY STACK
+
+Use a modern, maintainable, and cost-conscious technology stack.
+
+## Frontend
+
+- Next.js with App Router
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Lucide icons
+- Recharts for interactive charts
+- React Hook Form for forms
+- Zod for validation
+- TanStack Table for data tables
+
+## Backend
+
+Prefer Next.js server-side route handlers and server actions for the main application backend.
+
+Use:
+- TypeScript
+- Node.js
+- Next.js API routes
+- Zod validation
+- Server-side API integrations
+- Scheduled or manually triggered data synchronization
+
+Use a separate Python ingestion or analytics service only if it provides a clear technical advantage. Do not create unnecessary services.
+
+## Database
+
+Primary choice:
+- Supabase PostgreSQL
+
+Alternative:
+- Local PostgreSQL
+- SQLite for local development and testing
+
+Use:
+- SQL migrations
+- Proper indexes
+- Foreign keys
+- Database constraints
+- Row Level Security where appropriate
+
+## Data Processing
+
+- Python
+- Pandas
+- NumPy
+- SQL
+- TypeScript data-processing utilities
+
+## Deployment
+
+Use free-tier or low-cost deployment options where available:
+- Vercel for the Next.js application
+- Supabase for the database
+- Render or another suitable free-tier service only if a separate backend is required
+- GitHub for version control
+
+Verify current free-tier limits before selecting a service. Never assume a service is permanently free.
+
+---
+
+# 4. APPLICATION DESIGN AND USER EXPERIENCE
+
+Create a modern, premium, professional analytics platform.
+
+## Design Direction
+
+The visual style should feel like a professional business intelligence platform.
+
+Use:
+- Clean dashboard layout
+- Modern sidebar navigation
+- Professional top navigation
+- White or light-neutral backgrounds
+- Dark navy or charcoal text
+- Restrained blue accent colors
+- Clear typography
+- Consistent spacing
+- Rounded cards
+- Subtle shadows
+- Professional chart layouts
+- Responsive tables
+- Clear loading and error states
+
+Avoid:
+- Excessive gradients
+- Too many colors
+- Unnecessary animations
+- Overcrowded cards
+- Fake statistics
+- Placeholder charts
+- Non-functional buttons
+- Decorative controls that do nothing
+
+Create both desktop and mobile layouts.
+
+## Main Layout
+
+Desktop:
+- Collapsible left sidebar
+- Top navigation bar
+- Main content area
+- Responsive chart and KPI grid
+
+Mobile:
+- Collapsible navigation menu
+- Responsive cards
+- Horizontally scrollable data tables where needed
+- Touch-friendly filters
+- Charts that fit smaller screens
+
+## Global Interface Elements
+
+Include:
+- Application logo and name
+- Navigation menu
+- Search interface
+- Country selector
+- Date-range selector where applicable
+- Light/dark mode
+- User profile area if authentication is enabled
+- Notifications or data-source status
+- Footer with methodology and data-source links
+
+---
+
+# 5. APPLICATION PAGES AND MODULES
+
+Build all the following pages.
+
+## PAGE 1: HOME / OVERVIEW
+
+Purpose: Give users a quick overview of the global job market.
+
+Display KPI cards:
+- Total job records available
+- Number of countries covered
+- Number of industries
+- Number of unique skills identified
+- Most frequently requested skill
+- Latest data update
+
+These values must be calculated from actual database records or verified external data.
+
+Include:
+- Global job demand overview
+- Jobs by country
+- Jobs by industry
+- Most demanded skills
+- Latest job-market trends
+- Recent job listings, if current listings are available
+- Data coverage and update status
+
+Interactive elements:
+- Country filter
+- Industry filter
+- Date filter
+- Job-type filter
+- Chart selection
+- Clickable KPI cards
+- Navigation to detailed analytics
+
+Do not display fabricated statistics when data is unavailable. Show an informative empty state instead.
+
+## PAGE 2: GLOBAL JOB MARKET OVERVIEW
+
+Create a detailed global job-market analytics page.
+
+Include:
+- Total job records by country
+- Job demand by industry
+- Job demand by occupation
+- Job demand over time
+- Remote versus onsite job distribution, where supported
+- Full-time versus part-time distribution, where supported
+- Country-wise job demand
+- Top hiring industries
+- Top job titles
+
+Charts:
+- Bar chart
+- Line chart
+- Donut chart
+- Horizontal ranking chart
+- Country comparison chart
+
+Filters:
+- Country
+- Industry
+- Occupation
+- Employment type
+- Experience level
+- Date range
+- Remote or onsite
+
+All charts must update based on the selected filters.
+
+## PAGE 3: COUNTRY COMPARISON
+
+Allow users to compare job-market indicators between countries.
+
+Initial country options:
+- Bangladesh
+- United States
+- United Kingdom
+- Germany
+- Canada
+- Australia
+- India
+
+Comparison features:
+- Employment indicators
+- Unemployment indicators
+- Labor-force participation
+- Job-posting volume where available
+- Occupation demand
+- Skill demand
+- Salary indicators where available
+- Remote-job availability where supported
+
+Allow users to select two or more countries.
+
+Include:
+- Side-by-side KPI cards
+- Comparison bar charts
+- Historical trend charts
+- Country ranking tables
+- Indicator explanations
+- Source and data-period information
+
+Important: Do not directly compare unrelated measurements. Distinguish official labor statistics from job-advertisement counts.
+
+## PAGE 4: SALARY ANALYTICS
+
+Purpose: Analyze available salary information.
+
+Include:
+- Salary by occupation
+- Salary by country
+- Salary by industry
+- Salary by experience level
+- Salary distribution
+- Minimum, maximum, and median salary where supported
+- Salary comparison between selected countries
+
+Filters:
+- Country
+- Job title
+- Industry
+- Experience level
+- Currency
+- Salary period
+
+Requirements:
+- Store the original currency and salary period.
+- Normalize salary values only when a valid conversion and period conversion are possible.
+- Display the original salary alongside converted values.
+- Identify the exchange-rate date and source.
+- Distinguish annual, monthly, weekly, and hourly salary.
+- Exclude missing or invalid salary values from salary calculations.
+- Clearly display the sample size for every salary analysis.
+
+Do not invent salary values or treat a job-advertisement salary as a national average.
+
+## PAGE 5: SKILLS ANALYTICS
+
+Purpose: Identify the most demanded professional and technical skills.
+
+Analyze skills such as:
+- Python
+- SQL
+- Excel
+- Power BI
+- Tableau
+- R
+- JavaScript
+- React
+- Machine Learning
+- Data Visualization
+- Statistics
+- Communication
+- Project Management
+
+This list is only an initial taxonomy. Actual demand must be calculated from collected job data.
+
+Include:
+- Top demanded skills
+- Skills by country
+- Skills by industry
+- Skills by occupation
+- Skill demand over time
+- Skills frequently appearing together
+- Technical versus soft skills
+- Skill demand ranking
+
+Interactive features:
+- Select a skill
+- Compare multiple skills
+- Select a country
+- Select an industry
+- Select a job title
+- Change the time period
+
+Show:
+- Number of matching job records
+- Percentage of eligible records mentioning the skill
+- Relevant countries
+- Related skills
+- Source and observation period
+
+Document the keyword-matching method and limitations. Do not claim that keyword mentions represent verified employer skill requirements in every case.
+
+## PAGE 6: JOB EXPLORER
+
+Create a searchable job-data explorer.
+
+Features:
+- Search job titles
+- Search company names
+- Search skills
+- Filter by country
+- Filter by industry
+- Filter by job type
+- Filter by remote or onsite
+- Filter by date
+- Filter by source
+- Sort by date, title, country, or other available fields
+
+Display job information:
+- Job title
+- Company
+- Country
+- Location
+- Industry
+- Job type
+- Required skills
+- Salary if disclosed
+- Posting date
+- Source
+- Original job URL
+- Data collection date
+
+Include:
+- Pagination
+- Sorting
+- Search
+- Reset filters
+- CSV export
+- Record details view
+- External link to the original listing when available
+
+Only label a listing as active when its source or a recent verification confirms that status. Historical records must not be presented as current vacancies.
+
+## PAGE 7: CAREER SKILLS ANALYZER
+
+Create an interactive career analysis tool.
+
+The user should be able to:
+1. Select a career.
+2. Select a country.
+3. Choose an experience level.
+4. View the most requested skills.
+5. Enter or select their existing skills.
+6. Compare their skills with the selected career requirements.
+
+Example career options:
+- Data Analyst
+- Business Analyst
+- Data Scientist
+- Software Engineer
+- Web Developer
+- Business Intelligence Analyst
+- Machine Learning Engineer
+- Database Administrator
+
+Display:
+- Required skills
+- Existing skills
+- Matching skills
+- Missing skills
+- Skill coverage percentage
+- Skills to prioritize
+- Related job demand
+- Country-specific skill demand
+
+Use a transparent calculation for skill coverage:
+
+Skill Coverage (%) =
+(Number of matched required skills / Number of selected required skills) × 100
+
+Clearly explain that this is a simple skills-match indicator, not a guaranteed measure of employability.
+
+Allow users to:
+- Add skills
+- Remove skills
+- Save a career comparison if authentication is enabled
+- Export a skill-gap summary
+
+Do not generate unsupported career recommendations.
+
+## PAGE 8: EMPLOYMENT TRENDS
+
+Purpose: Analyze historical labor-market information.
+
+Use legitimate historical sources such as:
+- World Bank
+- ILOSTAT
+- BLS
+- Eurostat
+- Bangladesh Bureau of Statistics
+
+Include:
+- Unemployment rate trends
+- Employment-to-population ratio
+- Labor-force participation
+- Youth unemployment where available
+- Sectoral employment
+- Other supported labor indicators
+
+Features:
+- Country selection
+- Indicator selection
+- Year range
+- Historical line charts
+- Country comparison
+- Data tables
+- Source links
+- Latest available observation
+
+Do not imply that historical annual employment indicators are real-time job vacancies.
+
+## PAGE 9: DATA INSIGHTS
+
+Create a page that generates understandable analytical findings from the actual data.
+
+Examples of possible insight types:
+- Most demanded skills in the selected dataset
+- Countries with the largest job-record volume
+- Industries with the most job advertisements
+- Changes in job-posting volume over time
+- Occupations with the widest available salary range
+- Skills frequently appearing together
+
+Insights must be generated from real calculations.
+
+Every insight should show:
+- What was observed
+- Which dataset or records were analyzed
+- Time period
+- Sample size
+- Calculation or comparison method
+- Data-source reference
+
+Do not use an LLM to invent findings.
+
+If an optional AI-generated explanation is added, it must summarize verified calculations and must not create unsupported statistics.
+
+## PAGE 10: DATA SOURCES AND METHODOLOGY
+
+Create a transparent documentation page.
+
+For every data source, display:
+- Source name
+- Provider
+- Source type
+- Countries covered
+- Data fields
+- Last successful synchronization
+- Data period
+- License or usage terms
+- Attribution requirements
+- API or dataset URL
+- Data limitations
+- Current integration status
+
+Clearly separate:
+1. Job advertisement data
+2. Official labor-market statistics
+3. Salary information
+4. Occupation and skill taxonomies
+5. Historical research datasets
+
+Explain data-cleaning procedures, duplicate removal, currency conversion, skill extraction, missing values, and limitations.
+
+## PAGE 11: ABOUT AND PROJECT INFORMATION
+
+Include:
+- Project overview
+- Project objectives
+- Main technologies
+- Data sources
+- Methodology
+- Project limitations
+- GitHub repository link
+- Developer information section
+- Contact or feedback link if configured
+
+Present it as a professional Data Analytics portfolio project.
+
+---
+
+# 6. REAL DATA SOURCES AND API INTEGRATION
+
+Use real, legal, documented data sources.
+
+Do not depend on a single API for all countries.
+
+Verify the current API documentation, access requirements, usage limits, licensing, and attribution rules before implementation.
+
+## A. Job Advertisement Sources
+
+### 1. Adzuna API
+Documentation:
+https://developer.adzuna.com/
+
+Purpose:
+- Job advertisements
+- Job titles
+- Company information
+- Locations
+- Salary information where provided
+- Job-search results
+
+Requirements:
+- Check current supported countries.
+- Register for API credentials if required.
+- Store credentials in environment variables.
+- Respect request limits.
+- Handle API errors and pagination.
+- Do not assume unlimited free access.
+
+### 2. Arbeitnow API
+Documentation:
+https://www.arbeitnow.com/api/job-board-api
+
+Purpose:
+- Job listings
+- Job titles
+- Company information
+- Locations
+- Tags
+- Remote-job information where provided
+
+Verify current terms and coverage before using the source.
+
+### 3. USAJOBS API
+Documentation:
+https://developer.usajobs.gov/
+
+Purpose:
+- United States government job advertisements
+- Job titles
+- Locations
+- Salary ranges where provided
+- Employment information
+
+Follow its authentication and usage requirements.
+
+### 4. Remotive API
+Documentation:
+https://remotive.com/api-documentation
+
+Purpose:
+- Remote job listings
+- Job titles
+- Company names
+- Categories
+- Tags
+- Job URLs
+
+Follow its current API and attribution requirements.
+
+### 5. Greenhouse Job Board API
+Documentation:
+https://developers.greenhouse.io/job-board.html
+
+Purpose:
+- Public job-board postings from participating organizations
+
+Use only publicly accessible job-board information in accordance with the provider's terms.
+
+### 6. Lever Postings API
+Documentation:
+https://github.com/lever/postings-api
+
+Purpose:
+- Public job postings from participating organizations
+
+Verify endpoint availability and terms.
+
+### 7. Bangladesh Career Bridge Dataset
+Dataset:
+https://data.mendeley.com/datasets/2ff8wp7jm6/1
+
+Purpose:
+- Historical Bangladesh job-market analysis
+- Job title analysis
+- Skill extraction
+- Employer and industry analysis
+- Job-posting research
+
+Before importing:
+- Verify the downloadable files.
+- Read the dataset documentation.
+- Verify its license.
+- Record the dataset publication and collection period.
+- Do not describe historical records as currently available jobs.
+- Preserve the original source attribution.
+
+Use this dataset as a historical research source, not as a real-time vacancy feed.
+
+## B. Official Labor-Market Data
+
+### 1. World Bank API
+Documentation:
+https://datahelpdesk.worldbank.org/knowledgebase/articles/889386-developer-information-overview
+
+Use for:
+- Employment indicators
+- Unemployment indicators
+- Labor-force participation
+- Population indicators
+- Historical country comparisons
+
+### 2. ILOSTAT
+Website:
+https://ilostat.ilo.org/data/
+
+Use for:
+- Employment statistics
+- Labor-force data
+- Unemployment indicators
+- Youth employment
+- Sectoral employment
+
+Check the available download or API access method and usage terms.
+
+### 3. US Bureau of Labor Statistics
+Website:
+https://www.bls.gov/data/
+
+Use for:
+- US labor statistics
+- Occupational employment
+- Wage statistics
+- Employment trends
+
+### 4. Eurostat
+Website:
+https://ec.europa.eu/eurostat/web/main/data/database
+
+Use for:
+- European employment statistics
+- Unemployment data
+- Labor-market indicators
+- Historical data
+
+### 5. Bangladesh Bureau of Statistics
+Website:
+https://bbs.gov.bd/
+
+Use for:
+- Bangladesh labor-force statistics
+- Employment indicators
+- Official statistical publications
+
+Only integrate datasets that can be legally and reliably accessed. If there is no suitable public API, use documented downloadable files with clear update dates.
+
+## C. Occupation and Skill Data
+
+### 1. O*NET
+Website:
+https://www.onetcenter.org/database.html
+
+Use for:
+- Occupation descriptions
+- Skills
+- Knowledge areas
+- Work activities
+- Occupational information
+
+Check licensing and attribution requirements.
+
+### 2. ESCO
+Website:
+https://esco.ec.europa.eu/en
+
+Use for:
+- Occupations
+- Skills
+- Competences
+- Occupation-skill relationships
+
+Verify its API or download method and licensing terms.
+
+## D. Currency Data
+
+Frankfurter:
+https://www.frankfurter.app/
+
+Use for:
+- Historical exchange rates
+- Currency conversion
+- Salary comparison support
+
+Verify API availability and supported currencies.
+
+Keep original currency values. Never silently overwrite original salary values with converted amounts.
+
+---
+
+# 7. DATA SOURCE STRATEGY
+
+Build a source-priority system.
+
+Priority 1:
+Official and documented APIs.
+
+Priority 2:
+Public job-board APIs with clear usage terms.
+
+Priority 3:
+Verified downloadable research datasets.
+
+Priority 4:
+Manual CSV or Excel imports from legitimate sources.
+
+Never use:
+- Unauthorized scraping
+- Fake APIs
+- Random sample data presented as real
+- Invented job advertisements
+- Invented salary figures
+- Unverified data presented as official
+- APIs that violate their usage terms
+
+If a free API is unavailable, use an honest fallback:
+- Show the source as unavailable.
+- Display previously imported historical data if available.
+- Allow a legitimate CSV import.
+- Clearly show the last update date.
+- Explain the limitation.
+
+Do not promise that every country will have current job advertisements from free sources. Show actual source coverage.
+
+---
+
+# 8. DATA ENGINEERING AND PROCESSING
+
+Create a proper data ingestion pipeline.
+
+The pipeline must support:
+1. Fetching data.
+2. Validating responses.
+3. Mapping fields.
+4. Normalizing formats.
+5. Cleaning records.
+6. Detecting duplicates.
+7. Extracting skills.
+8. Storing records.
+9. Recording source metadata.
+10. Logging synchronization results.
+
+## Standard Job Data Structure
+
+Create a normalized job table with fields such as:
+
+- id
+- source_id
+- external_job_id
+- job_title
+- company_name
+- country_code
+- country_name
+- city
+- location
+- industry
+- occupation
+- employment_type
+- experience_level
+- remote_type
+- description
+- salary_min
+- salary_max
+- salary_currency
+- salary_period
+- original_job_url
+- source_posted_at
+- collected_at
+- last_verified_at
+- listing_status
+- raw_record_reference
+
+Allow nullable fields when the source does not provide information.
+
+## Other Required Tables
+
+### countries
+- id
+- country_code
+- country_name
+- region
+
+### companies
+- id
+- company_name
+- website
+- country_code
+
+### skills
+- id
+- skill_name
+- skill_category
+- taxonomy_source
+
+### job_skills
+- id
+- job_id
+- skill_id
+- extraction_method
+
+### industries
+- id
+- industry_name
+
+### labor_indicators
+- id
+- country_code
+- indicator_code
+- indicator_name
+- year
+- value
+- unit
+- source_id
+
+### data_sources
+- id
+- source_name
+- source_type
+- documentation_url
+- license_url
+- country_coverage
+- enabled
+- last_sync_at
+
+### sync_logs
+- id
+- source_id
+- started_at
+- finished_at
+- records_received
+- records_inserted
+- records_updated
+- records_rejected
+- status
+- error_message
+
+### user_saved_items
+Use only if authentication and personal saving features are implemented.
+
+Use proper relationships, indexes, and constraints.
+
+## Data Quality Requirements
+
+Implement:
+- Duplicate detection
+- Required-field validation
+- Country-code validation
+- Date validation
+- Salary validation
+- Currency validation
+- Empty-value handling
+- Consistent text formatting
+- Source attribution
+- Error logging
+
+For duplicates, use a suitable combination of source, external ID, job URL, and normalized record fields. Do not rely on job title alone.
+
+Keep raw source records or a safe raw-data reference where appropriate so that normalized values can be audited.
+
+---
+
+# 9. ANALYTICS AND CALCULATION RULES
+
+All KPIs and charts must be calculated from real stored data.
+
+Examples:
+
+## Total Job Records
+
+Count distinct eligible job records.
+
+## Country Job Distribution
+
+Group eligible job records by country.
+
+## Skill Demand
+
+Count eligible job records that contain the selected skill.
+
+## Skill Demand Percentage
+
+(Number of eligible job records containing the skill / Total eligible job records in the selected dataset) × 100
+
+Clearly define the denominator and filters.
+
+## Median Salary
+
+Calculate the median only from valid comparable salary observations.
+
+Do not combine monthly, annual, hourly, and weekly salaries without converting them correctly.
+
+## Skill Coverage
+
+(Matched selected skills / Total selected required skills) × 100
+
+## Employment Trends
+
+Use the original period and units supplied by the statistical source.
+
+For every chart:
+- Define the metric.
+- Define the source.
+- Define the time period.
+- Define the eligible record count.
+- Define missing-value handling.
+- Define the filter behavior.
+
+Do not compare statistics with incompatible definitions.
+
+---
+
+# 10. INTERACTIVE FUNCTIONAL REQUIREMENTS
+
+Every visible interactive element must work.
+
+Implement:
+- Sidebar navigation
+- Search
+- Dropdown filters
+- Multi-select filters
+- Date-range selection
+- Country selection
+- Industry selection
+- Chart interactions
+- Table sorting
+- Table pagination
+- Data export
+- Reset filters
+- Theme switching
+- Responsive navigation
+- Loading states
+- Error messages
+- Empty states
+- Retry actions
+
+All filters must affect the relevant displayed data.
+
+Avoid controls that appear interactive but do nothing.
+
+## Data Export
+
+Provide:
+- CSV export
+- Excel export where technically supported
+- Filtered job data export
+- Skills analysis export
+- Country comparison export
+- Salary analysis export
+
+Exports must use the currently selected filters when applicable.
+
+If export is unavailable, display a clear explanation rather than a fake download button.
+
+---
+
+# 11. SEARCH, PERFORMANCE, AND RELIABILITY
+
+Implement:
+- Server-side pagination for large datasets
+- Database indexes
+- Debounced search
+- Efficient filtering
+- Caching for suitable API responses
+- API timeouts
+- Retry handling with sensible limits
+- Rate-limit handling
+- Error logging
+- Request validation
+- Secure environment variables
+
+Do not fetch thousands of records directly into the browser unnecessarily.
+
+Avoid repeated external API calls on every chart interaction. Store data in the database and run analytics from stored data.
+
+Display:
+- Data loading status
+- API connection status
+- Last successful update
+- Source errors where relevant
+
+---
+
+# 12. USER AUTHENTICATION AND SETTINGS
+
+Authentication is optional for public analytics browsing but should be implemented if it fits the selected database architecture.
+
+If implemented, provide:
+- Sign up
+- Login
+- Logout
+- Password reset
+- Protected profile settings
+- Saved career comparisons
+- Saved filters or favorites
+
+Use Supabase Auth or another secure supported provider.
+
+Do not expose service-role keys in browser code.
+
+If authentication is not configured, public pages must still work.
+
+---
+
+# 13. SECURITY REQUIREMENTS
+
+Follow secure development practices.
+
+- Keep API keys in environment variables.
+- Create `.env.example` without real secrets.
+- Never commit API credentials.
+- Validate user input.
+- Use parameterized database queries.
+- Protect privileged backend routes.
+- Apply database access policies.
+- Avoid exposing private records.
+- Restrict file uploads by type and size.
+- Sanitize unsafe user-generated content.
+- Do not store unnecessary personal information.
+- Do not log API secrets or passwords.
+
+Provide clear setup instructions for every required environment variable.
+
+---
+
+# 14. PROJECT STRUCTURE
+
+Create a clean and maintainable project structure.
+
+Suggested structure:
+
+job-market-intelligence/
+│
+├── public/
+│   ├── images/
+│   └── icons/
+│
+├── src/
+│   ├── app/
+│   │   ├── page.tsx
+│   │   ├── overview/
+│   │   ├── global-market/
+│   │   ├── country-comparison/
+│   │   ├── salary-analytics/
+│   │   ├── skills-analytics/
+│   │   ├── job-explorer/
+│   │   ├── career-analyzer/
+│   │   ├── employment-trends/
+│   │   ├── insights/
+│   │   ├── data-sources/
+│   │   ├── about/
+│   │   └── api/
+│   │
+│   ├── components/
+│   │   ├── layout/
+│   │   ├── dashboard/
+│   │   ├── charts/
+│   │   ├── filters/
+│   │   ├── tables/
+│   │   └── ui/
+│   │
+│   ├── lib/
+│   │   ├── api/
+│   │   ├── database/
+│   │   ├── analytics/
+│   │   ├── validation/
+│   │   ├── export/
+│   │   └── utils/
+│   │
+│   ├── services/
+│   │   ├── job-sources/
+│   │   ├── labor-sources/
+│   │   ├── currency/
+│   │   └── synchronization/
+│   │
+│   ├── hooks/
+│   ├── types/
+│   └── styles/
+│
+├── database/
+│   ├── migrations/
+│   └── seeds/
+│
+├── scripts/
+│   ├── import-dataset/
+│   ├── sync-data/
+│   └── validate-data/
+│
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   └── e2e/
+│
+├── docs/
+│   ├── architecture.md
+│   ├── database-schema.md
+│   ├── api-sources.md
+│   ├── methodology.md
+│   └── deployment.md
+│
+├── .env.example
+├── .gitignore
+├── README.md
+├── package.json
+└── configuration files
+
+You may adjust this structure if a better architecture is justified.
+
+Do not create empty folders or unnecessary files without a purpose.
+
+---
+
+# 15. BACKEND API REQUIREMENTS
+
+Create documented backend endpoints.
+
+Suggested endpoints:
+
+GET /api/overview
+GET /api/jobs
+GET /api/jobs/[id]
+GET /api/countries
+GET /api/industries
+GET /api/skills
+GET /api/analytics/global
+GET /api/analytics/countries
+GET /api/analytics/salaries
+GET /api/analytics/skills
+GET /api/analytics/employment
+GET /api/career/analyze
+GET /api/sources
+GET /api/sync/status
+
+Create POST or administrative endpoints only where required.
+
+For every endpoint:
+- Validate inputs.
+- Return consistent JSON.
+- Handle errors.
+- Use appropriate HTTP status codes.
+- Prevent unauthorized administrative operations.
+- Document request parameters and response fields.
+
+Do not expose API keys or privileged source credentials.
+
+---
+
+# 16. DATA SYNCHRONIZATION
+
+Create a data synchronization system.
+
+Features:
+- Manual synchronization
+- Source-by-source synchronization
+- Synchronization status
+- Last successful update
+- Number of received records
+- Number of inserted records
+- Number of updated records
+- Number of rejected records
+- Error logs
+
+Automated synchronization may be added using a suitable scheduler or deployment cron service.
+
+However:
+- Respect API rate limits.
+- Do not run unlimited scheduled requests.
+- Do not promise continuous real-time updates if the deployment platform does not support them.
+- Make manual synchronization available where possible.
+- Show the actual update time.
+
+Only administrators should be able to trigger protected synchronization operations.
+
+---
+
+# 17. TESTING AND QUALITY ASSURANCE
+
+Testing is mandatory.
+
+## Unit Tests
+
+Test:
+- Data cleaning
+- Duplicate detection
+- Salary conversion
+- Skill extraction
+- KPI calculations
+- Filter logic
+- Validation functions
+
+## Integration Tests
+
+Test:
+- Database connection
+- API endpoints
+- External API error handling
+- Data imports
+- Data synchronization
+- CSV export
+- Authentication if implemented
+
+## End-to-End Tests
+
+Test:
+- Home page loads
+- Sidebar navigation works
+- Filters update charts
+- Search returns results
+- Country comparison works
+- Job explorer works
+- Career analyzer calculates results
+- Exports download valid files
+- Mobile layout works
+
+## Browser Testing
+
+Use Antigravity's browser capabilities to:
+- Open the running application.
+- Navigate through every page.
+- Test visible controls.
+- Inspect layout at desktop and mobile sizes.
+- Check browser console errors.
+- Check network failures.
+- Capture screenshots of important pages.
+- Fix visual and functional problems.
+
+Do not report a test as passed unless it was actually executed.
+
+---
+
+# 18. REQUIRED DOCUMENTATION
+
+Create these project documents:
+
+1. README.md
+2. PROJECT_REQUIREMENTS.md
+3. ARCHITECTURE.md
+4. DATABASE_SCHEMA.md
+5. API_DOCUMENTATION.md
+6. DATA_SOURCES.md
+7. DATA_METHODOLOGY.md
+8. SETUP_GUIDE.md
+9. TESTING_REPORT.md
+10. DEPLOYMENT_GUIDE.md
+11. LIMITATIONS.md
+
+README must include:
+- Project introduction
+- Problem statement
+- Objectives
+- Features
+- Technology stack
+- Architecture overview
+- Screenshots
+- Data sources
+- Setup instructions
+- Environment configuration
+- Run commands
+- Testing instructions
+- Deployment instructions
+- Known limitations
+- Future improvements
+
+Documentation must match the actual implemented application.
+
+Do not claim that a feature is complete if it is not implemented and tested.
+
+---
+
+# 19. DEPLOYMENT REQUIREMENTS
+
+Prepare the application for deployment.
+
+Preferred setup:
+- Frontend and server: Vercel
+- Database and authentication: Supabase
+- Source control: GitHub
+
+Requirements:
+- Production build must pass.
+- Environment variables must be documented.
+- Database migrations must be ready.
+- No secrets in source code.
+- API errors must not crash the whole website.
+- All public pages must work.
+- Deployment instructions must be complete.
+
+Check current provider limits and restrictions before deployment.
+
+If deployment credentials are unavailable, prepare the application and provide exact deployment instructions. Do not claim deployment has succeeded unless it has been verified.
+
+---
+
+# 20. DEVELOPMENT PHASES
+
+Build the application in the following phases.
+
+## PHASE 1 — Project Foundation
+
+- Inspect workspace.
+- Create the Next.js application.
+- Configure TypeScript.
+- Configure Tailwind CSS.
+- Install required dependencies.
+- Create the folder structure.
+- Configure linting and formatting.
+- Create initial documentation.
+- Confirm that the application runs.
+
+Deliverable: A working application foundation.
+
+## PHASE 2 — UI/UX and Navigation
+
+- Build the main layout.
+- Create the sidebar.
+- Create the top navigation.
+- Build all page layouts.
+- Implement responsive design.
+- Add theme switching.
+- Add reusable UI components.
+
+Deliverable: Complete navigable interface.
+
+## PHASE 3 — Database
+
+- Configure Supabase or local PostgreSQL.
+- Create database schema.
+- Create migrations.
+- Configure relationships and indexes.
+- Implement database access.
+- Create source and synchronization tables.
+
+Deliverable: Working database layer.
+
+## PHASE 4 — Real Data Integration
+
+- Verify API documentation.
+- Configure data-source connectors.
+- Import approved historical datasets.
+- Implement API requests.
+- Normalize data.
+- Validate records.
+- Detect duplicates.
+- Save data in the database.
+- Record synchronization logs.
+
+Deliverable: Verified real data in the database.
+
+## PHASE 5 — Analytics Engine
+
+- Implement KPI calculations.
+- Implement country analytics.
+- Implement salary analytics.
+- Implement skills analytics.
+- Implement employment trends.
+- Implement career skills matching.
+- Implement analytical insights.
+
+Deliverable: Tested analytics calculations.
+
+## PHASE 6 — Interactive Application
+
+- Connect pages to backend endpoints.
+- Connect charts to real data.
+- Implement filters.
+- Implement search.
+- Implement sorting.
+- Implement pagination.
+- Implement exports.
+- Implement loading and error states.
+
+Deliverable: Fully interactive application.
+
+## PHASE 7 — Advanced Features
+
+- Data-source monitoring.
+- Synchronization controls.
+- Optional authentication.
+- Saved career comparisons.
+- Advanced comparisons.
+- Improved insights.
+- Performance optimization.
+
+Deliverable: Complete feature set.
+
+## PHASE 8 — Testing and Debugging
+
+- Run unit tests.
+- Run integration tests.
+- Run production build.
+- Run browser tests.
+- Test every page.
+- Test every button and filter.
+- Fix console errors.
+- Fix failed API requests.
+- Check mobile responsiveness.
+- Check security configuration.
+
+Deliverable: Verified working application.
+
+## PHASE 9 — Final Delivery
+
+- Complete README.
+- Complete technical documentation.
+- Prepare GitHub repository.
+- Prepare deployment configuration.
+- Capture application screenshots.
+- Write a final implementation report.
+- List completed features and remaining limitations.
+
+Deliverable: Portfolio-ready project.
+
+---
+
+# 21. IMPORTANT RULES FOR THE AI DEVELOPMENT AGENT
+
+Follow these rules throughout the project.
+
+1. Do not create a fake dashboard.
+2. Do not hardcode analytical KPIs.
+3. Do not use random values as real job-market information.
+4. Do not invent API responses.
+5. Do not fabricate job listings.
+6. Do not fabricate salary statistics.
+7. Do not use unauthorized scraping.
+8. Do not expose API credentials.
+9. Do not create buttons without working functionality.
+10. Do not leave important pages unfinished.
+11. Do not ignore mobile responsiveness.
+12. Do not hide API errors.
+13. Do not claim successful testing without running tests.
+14. Do not silently replace real data with sample data.
+15. Do not mix historical job records with current job vacancies.
+16. Do not mix job-advertisement data with official employment statistics.
+17. Do not combine incomparable salary periods or currencies.
+18. Do not add unnecessary dependencies.
+19. Do not rewrite working code without a clear reason.
+20. Keep the code organized, readable, and maintainable.
+
+If a data source is unavailable, document the limitation and implement a valid fallback.
+
+If credentials are missing, create the integration and provide setup instructions. Never pretend that the integration is live.
+
+---
+
+# 22. FINAL ACCEPTANCE CRITERIA
+
+The project is complete only when the following requirements are satisfied.
+
+## Application
+
+- [ ] All main pages are implemented.
+- [ ] Navigation works.
+- [ ] Desktop layout works.
+- [ ] Mobile layout works.
+- [ ] Light/dark mode works if included.
+- [ ] No important page is just a placeholder.
+
+## Data
+
+- [ ] At least one real job-data source is successfully integrated.
+- [ ] At least one real official labor-statistics source is integrated.
+- [ ] Historical datasets are clearly labeled.
+- [ ] Data sources are documented.
+- [ ] Data cleaning is implemented.
+- [ ] Duplicate handling is implemented.
+- [ ] Data freshness is displayed.
+
+## Analytics
+
+- [ ] KPIs use actual data.
+- [ ] Charts use actual data.
+- [ ] Filters update analytics.
+- [ ] Country comparison works.
+- [ ] Salary calculations use comparable observations.
+- [ ] Skills analytics works.
+- [ ] Career analyzer works.
+- [ ] Insights are based on actual calculations.
+
+## Functionality
+
+- [ ] Search works.
+- [ ] Sorting works.
+- [ ] Pagination works.
+- [ ] Filters work.
+- [ ] Export works.
+- [ ] Error handling works.
+- [ ] Loading states work.
+- [ ] Empty states work.
+
+## Quality
+
+- [ ] Production build passes.
+- [ ] Automated tests pass.
+- [ ] Browser testing is completed.
+- [ ] No critical console errors remain.
+- [ ] No exposed secrets.
+- [ ] Documentation is complete.
+- [ ] GitHub setup is ready.
+- [ ] Deployment instructions are complete.
+
+---
+
+# 23. FIRST COMMAND TO EXECUTE IN ANTIGRAVITY
+
+Start by acting as the project architect and lead developer.
+
+Read this entire specification carefully.
+
+Do not immediately generate the whole application in one uncontrolled step.
+
+First:
+1. Inspect the workspace.
+2. Create `PROJECT_REQUIREMENTS.md` using this specification.
+3. Create `IMPLEMENTATION_PLAN.md`.
+4. Create `ARCHITECTURE.md`.
+5. Create `DATABASE_SCHEMA.md`.
+6. Create `DATA_SOURCES.md`.
+7. Verify the data providers and API documentation.
+8. Identify which sources can actually be accessed without payment and which require credentials.
+9. Decide the exact architecture.
+10. Identify missing credentials and external dependencies.
+11. Present a clear implementation plan with phases and acceptance criteria.
+
+After the plan is created, begin Phase 1 and continue through the phases in order.
+
+Do not stop after creating documentation. Implement the real application.
+
+At the end of each phase:
+- Run the relevant checks.
+- Fix detected problems.
+- Update the documentation.
+- Report what was completed.
+- Report what remains.
+- Continue to the next phase when the current phase passes its acceptance checks.
+
+If a decision is necessary, choose the simplest reliable option that meets the requirements. Ask me only when a decision genuinely requires my credentials, approval, or personal preference.
+
+**FINAL GOAL:** Deliver a complete, professional, fully interactive Job Market Intelligence web application with a real data pipeline, reliable analytics, working features, clear documentation, and a GitHub-ready codebase suitable for a Data Analyst portfolio.
+Analyze the complete project requirements. Verify all proposed data sources, API documentation, free-tier limits, licensing, and access requirements. Create the full project architecture, database schema, development plan, and risk assessment. Do not start building the entire application until the plan is ready.

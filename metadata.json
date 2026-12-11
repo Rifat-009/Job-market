@@ -1,0 +1,6 @@
+{
+  "name": "Job Market Intelligence",
+  "description": "Global & Bangladesh Career Analytics Platform analyzing real job advertisements, official World Bank labor statistics, skills demand, and salary transparency.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
