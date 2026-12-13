@@ -4,7 +4,11 @@
   "description": "Global & Bangladesh Job Market Intelligence and Career Analytics Platform powered by 17 live free public APIs, SQLite analytics, BDT/USD salary benchmarking, and automated daily GitHub Pages deployment.",
   "author": "Arafatullah Rifat <arafatullahrifat09@gmail.com>",
   "license": "MIT",
-  "homepage": "https://rifat-009.github.io/Job-market/",
+  "homepage": "https://rifat-009.github.io/job-market-intelligence/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rifat-009/job-market-intelligence.git"
+  },
   "private": true,
   "type": "module",
   "scripts": {

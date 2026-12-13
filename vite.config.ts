@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: process.env.VITE_BASE_PATH || '/',
+    base: process.env.VITE_BASE_PATH || (process.env.VITE_STATIC_MODE === 'true' ? './' : '/'),
     plugins: [
       react(),
       tailwindcss(),

@@ -21,15 +21,15 @@ Because GitHub Pages serves static assets, this repository includes:
    ```
 
 2. **Enable GitHub Pages via GitHub Actions**:
-   - Open your repository on GitHub (`https://github.com/Rifat-009/Job-market`).
+   - Open your repository on GitHub (`https://github.com/Rifat-009/job-market-intelligence`).
    - Navigate to **Settings → Pages**.
    - Under **Build and deployment → Source**, select **GitHub Actions** (do **not** use "Deploy from a branch").
 
 3. **Monitor the deployment workflow**:
    - Open the **Actions** tab and select **Deploy Live App to GitHub Pages**.
-   - The workflow automatically detects your repository name (even if you rename it later), runs unit tests and TypeScript checks, refreshes live data from all 17 free APIs (with verified snapshot protection), builds the static bundle, and publishes to:
+   - The workflow builds with relative asset paths (`./`) so your site works cleanly under any repository name or custom domain, runs unit tests and TypeScript checks, refreshes live data from all 17 free APIs (with verified snapshot protection), and publishes to:
      ```text
-     https://rifat-009.github.io/Job-market/
+     https://rifat-009.github.io/job-market-intelligence/
      ```
    - You can also trigger a fresh live data sync anytime using the **Run workflow** button in GitHub Actions.
 

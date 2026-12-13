@@ -1,6 +1,6 @@
 # Job Market Intelligence — Global & Bangladesh Career Analytics Platform
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-059669?style=flat-square&logo=githubpages&logoColor=white)](https://rifat-009.github.io/Job-market/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-059669?style=flat-square&logo=githubpages&logoColor=white)](https://rifat-009.github.io/job-market-intelligence/)
 [![React 19](https://img.shields.io/badge/React-19-1D4ED8?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-Express%20%2B%20SQLite-0D9488?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
@@ -11,7 +11,7 @@ A production-grade, full-stack labor-market and career analytics platform I desi
 
 Every metric in the platform is computed strictly from **real, live public APIs** and **official macroeconomic statistical databases**—never fabricated or guessed—combining **17 zero-key public data pipelines**, a normalized **SQLite relational warehouse**, **transparent BDT/USD currency conversion**, **O*NET & live European Commission ESCO competency standards**, and **automated daily GitHub Pages deployment**.
 
-**Live Interactive App:** [https://rifat-009.github.io/Job-market/](https://rifat-009.github.io/Job-market/)
+**Live Interactive App:** [https://rifat-009.github.io/job-market-intelligence/](https://rifat-009.github.io/job-market-intelligence/)
 
 ![Job Market Intelligence Executive Overview](docs/images/overview-dashboard.jpg)
 
@@ -97,8 +97,8 @@ For full validation rules, salary bounds, and statistical formulas, see [`docs/D
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Rifat-009/Job-market.git
-cd Job-market
+git clone https://github.com/Rifat-009/job-market-intelligence.git
+cd job-market-intelligence
 
 # 2. Install dependencies
 npm install

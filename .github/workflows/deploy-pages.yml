@@ -58,21 +58,10 @@ jobs:
       - name: Build production bundle for GitHub Pages
         env:
           VITE_STATIC_MODE: 'true'
+          VITE_BASE_PATH: './'
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
-          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
         run: |
-          REPO_NAME="${GITHUB_REPOSITORY#*/}"
-          OWNER_NAME="${GITHUB_REPOSITORY%%/*}"
-          if [ -n "$PAGES_BASE_PATH" ]; then
-            BASE_PATH="${PAGES_BASE_PATH%/}/"
-          elif echo "$PAGES_ORIGIN" | grep -qi '\.github\.io$' && [ "$(echo "$REPO_NAME" | tr '[:upper:]' '[:lower:]')" != "$(echo "${OWNER_NAME}.github.io" | tr '[:upper:]' '[:lower:]')" ]; then
-            BASE_PATH="/${REPO_NAME}/"
-          else
-            BASE_PATH="/"
-          fi
-          echo "Building GitHub Pages bundle with VITE_BASE_PATH=$BASE_PATH"
-          VITE_BASE_PATH="$BASE_PATH" npm run build
+          npm run build
           cp dist/index.html dist/404.html
           touch dist/.nojekyll
 
