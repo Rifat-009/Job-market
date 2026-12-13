@@ -22,7 +22,6 @@ Every metric in the platform is computed strictly from **real, live public APIs*
 | **Static Live Web App** | **GitHub Pages** (`.github/workflows/deploy-pages.yml`) | All 11 interactive pages, Bangladesh & Global filters, BDT/USD salary charts, Job Explorer search & pagination, Career Skills Analyzer, live ESCO API lookup, CSV & Excel exports | Auto-synced **daily at 06:00 UTC** via GitHub Actions across all 17 free live APIs |
 | **Full-Stack Server** | Local Node.js / Cloud Run / Render / Railway | Everything above **plus** live 6-hour background auto-sync, SQLite persistence, Historical CSV Importer, and server-side Gemini synthesis (Executive Briefs, Market Q&A, 8-Week Career Roadmaps) | Real-time startup sync + background refresh every 6 hours |
 
-> **Deploy to GitHub Pages in 60 seconds:** Push this repository to GitHub (`main` branch), open **Settings → Pages**, and set **Source** to **GitHub Actions**. The workflow automatically runs tests, syncs live data from all 17 public APIs, builds the static bundle, and publishes your live URL at `https://<your-username>.github.io/<your-repo>/`. See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for full instructions.
 
 ---
 
