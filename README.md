@@ -133,7 +133,8 @@ npm run build:pages  # Build static GitHub Pages bundle
 ## Author & Contributions
 
 **Arafatullah Rifat**  
-Creator, Full-Stack Engineer & Data Analytics Architect  
+Creator, Full-Stack Engineer & Data Analytics Architect 
+Bsc in CSE,AIUB
 Contact: [arafatullahrifat09@gmail.com](mailto:arafatullahrifat09@gmail.com)
 
 ### Key Engineering Contributions
