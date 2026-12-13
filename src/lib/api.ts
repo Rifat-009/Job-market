@@ -1,16 +1,39 @@
+import { handleStaticApiRequest } from './staticEngine';
+
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+const FORCE_STATIC = import.meta.env.VITE_STATIC_MODE === 'true' && !API_BASE;
+
 export async function apiFetch<T>(url: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(url, {
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(options?.headers || {}),
-    },
-  });
-  const data = await res.json().catch(() => null);
-  if (!res.ok) {
-    throw new Error((data && typeof data.error === 'string' && data.error) || `Request failed (${res.status})`);
+  if (FORCE_STATIC && url.startsWith('/api/')) {
+    return handleStaticApiRequest<T>(url, options);
   }
-  return data as T;
+
+  const targetUrl = API_BASE && url.startsWith('/api/') ? `${API_BASE}${url}` : url;
+
+  try {
+    const res = await fetch(targetUrl, {
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(options?.headers || {}),
+      },
+    });
+    const contentType = res.headers.get('content-type') || '';
+    // On static hosts (e.g., GitHub Pages without VITE_STATIC_MODE), /api/* returns 404 HTML
+    if (!res.ok && res.status === 404 && !contentType.includes('application/json') && url.startsWith('/api/')) {
+      return handleStaticApiRequest<T>(url, options);
+    }
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      throw new Error((data && typeof data.error === 'string' && data.error) || `Request failed (${res.status})`);
+    }
+    return data as T;
+  } catch (err) {
+    if (url.startsWith('/api/') && !API_BASE && err instanceof TypeError) {
+      return handleStaticApiRequest<T>(url, options);
+    }
+    throw err;
+  }
 }
 
 export function buildQueryString(params: Record<string, string | number | undefined | null>): string {

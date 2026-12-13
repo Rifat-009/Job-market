@@ -1,33 +1,44 @@
-# Architecture & Database Schema
+# System Architecture — Job Market Intelligence
 
-## System Overview
+**Author:** Arafatullah Rifat (`arafatullahrifat09@gmail.com`)
 
-Job Market Intelligence runs as a unified full-stack Node.js + Express (`server.ts`) and React + Vite SPA application:
+## High-Level Architecture
 
-1. **Ingestion Layer (`server/services/connectors.ts`)**: Fetches verified external public APIs with request timeouts, retry backoff, Zod schema validation, deduplication (`SHA-256`), O*NET/ESCO skill extraction, and audit logging into `sync_logs`.
-2. **Relational Storage (`server/db.ts`)**: SQLite database in WAL mode with enforced foreign keys and query indexes across 11 normalized tables:
-   - `countries`, `data_sources`, `industries`, `skills`
-   - `jobs`, `job_skills`
-   - `labor_indicators`, `exchange_rates`
-   - `sync_logs`, `saved_career_analyses`, `app_settings`
-3. **Analytics Engine (`server/services/analytics.ts`)**: Parameterized SQL aggregations separating official World Bank indicators (`labor_indicators`) from job advertisements (`jobs`), preserving original salary currency/period alongside annualized conversions.
-4. **Security (`server/lib/security.ts`)**:
-   - All SQL queries are parameterized via prepared statements.
-   - Administrative sync and CSV import routes require a server-verified `Authorization: Bearer` token obtained via `scrypt`-verified passcode login or one-time first-run claim (or `ADMIN_SYNC_PASSCODE` env var).
-   - External job URLs are validated to allow only `http:` / `https:`.
-   - CSV exports neutralize spreadsheet formula injection (`=`, `+`, `-`, `@`).
+![System Architecture](images/system-architecture.jpg)
 
-## REST API Endpoints
+Job Market Intelligence is architected as a modular full-stack TypeScript application with an automatic dual-mode runtime so it operates seamlessly both as a **live Node.js + SQLite full-stack server** and as a **zero-cost live GitHub Pages deployment**.
 
-- `GET /api/overview` — KPI summary, country/industry/skill breakdown, posting trend, recent jobs
-- `GET /api/analytics/global` — Multi-filter global market distributions
-- `GET /api/analytics/countries` — Side-by-side official labor vs. job advertisement benchmarks
-- `GET /api/analytics/salaries` — Currency-normalized salary aggregations and original-pay audit table
-- `GET /api/analytics/skills` — Skill rankings, co-occurrence pairs, country & time trends
-- `GET /api/analytics/employment` — Official World Bank historical labor indicators
-- `GET /api/insights` — Deterministic calculated analytical findings
-- `GET /api/jobs`, `GET /api/jobs/:id`, `GET /api/jobs/export` — Paginated search, detail, and CSV export
-- `GET|POST /api/career/analyze`, `GET|POST /api/career/saved`, `DELETE /api/career/saved/:id`
-- `GET /api/sources`, `GET /api/sync/status`
-- `GET /api/admin/status`, `POST /api/admin/claim`, `POST /api/admin/login`, `POST /api/admin/logout`
-- `POST /api/sync`, `POST /api/import/csv` (Administrator Bearer token required)
+---
+
+## Layer Breakdown
+
+### 1. Ingestion & ETL Pipeline (`server/services/connectors.ts`)
+- **17 Live Zero-Key Public Connectors**:
+  - **Bangladesh Domestic**: `syncBdjobs()` (BDJobs.com Public Search API across general recent pages + Software/Data/Developer/Analyst queries with disclosed `Tk.` monthly BDT salaries) and `syncSmartRecruiters()` (Dhaka corporate boards with full descriptions).
+  - **Global & Remote Vacancy Boards**: `syncJobicy()`, `syncRemotive()`, `syncArbeitnow()`, `syncHimalayas()`, `syncRemoteOk()`, `syncWorkingNomads()`, `syncWeWorkRemotely()`, `syncGreenhouseBoards()`, `syncLeverBoards()`, `syncAshbyBoards()`.
+  - **Official Macroeconomic Statistics**: `syncWorldBankIndicators()` (16 WDI/ILO annual indicators across 7 countries), `syncBlsIndicators()`, `syncEurostatIndicators()`.
+  - **Reference FX & Taxonomies**: `syncExchangeRates()` (ECB Frankfurter + Open ExchangeRate API for BDT), `lookupEscoOccupation()` (live European Commission ESCO REST API).
+- **Scheduler**: Startup gap-sync (`syncMissingFreeSources()`) plus configurable interval background refresh (`ENABLE_AUTO_SYNC=true`, `AUTO_SYNC_INTERVAL_MINUTES=360`).
+
+### 2. Normalization & Validation (`server/lib/normalization.ts`)
+- HTML stripping (`stripHtml`) and URL protocol validation (`sanitizeExternalUrl`).
+- Geographic normalization (`normalizeCountry`), occupation classification (`classifyOccupation`), industry normalization (`normalizeIndustry`), numeric-year experience extraction (`extractExperienceLevel`), and work-mode classification (`normalizeRemoteType`).
+- Multi-currency & BDT `Tk.` salary parser and plausibility validator (`parseSalaryString`, `validateSalaryValues`, `convertToAnnualUSD`).
+- Word-boundary O*NET/ESCO skill extraction (`extractSkillsFromText`) and SHA-256 deduplication (`computeDedupHash`).
+
+### 3. Relational Database (`server/db.ts`)
+SQLite (`better-sqlite3`, WAL mode, `foreign_keys = ON`) with normalized tables:
+- `data_sources`, `countries`, `industries`, `skills`
+- `jobs` (indexed by `country_code`, `industry`, `occupation`, `listing_status`, `source_posted_at`, `(source_id, external_job_id)`)
+- `job_skills` (many-to-many junction table)
+- `labor_indicators` (unique on `(country_code, indicator_code, year)`)
+- `exchange_rates`, `sync_logs`, `saved_career_analyses`, `app_config`
+
+### 4. REST API & Grounded Synthesis (`server.ts`, `server/services/analytics.ts`, `server/services/gemini.ts`)
+- **Public Analytics Routes**: `/api/health`, `/api/filters`, `/api/overview`, `/api/analytics/global`, `/api/analytics/countries`, `/api/analytics/salaries`, `/api/analytics/skills`, `/api/analytics/employment`, `/api/jobs`, `/api/jobs/:id`, `/api/career/analyze`, `/api/career/saved`, `/api/esco/lookup`, `/api/insights`, `/api/sources`.
+- **Database-Grounded Synthesis Routes**: `/api/ai/status`, `/api/ai/market-brief`, `/api/ai/career-roadmap`, `/api/ai/ask` (strictly server-side via `@google/genai`, `gemini-4-hydrogen`, schema-validated JSON output).
+- **Protected Admin Routes**: `/api/admin/*`, `/api/sync`, `/api/import/csv` (scrypt-hashed passcodes + bearer session tokens).
+
+### 5. Dual-Mode Frontend & GitHub Pages Static Engine (`src/`)
+- **11 React 19 + TypeScript + Tailwind CSS v4 + Recharts Modules** sharing `src/lib/api.ts`.
+- **Automatic Static Fallback (`src/lib/staticEngine.ts`)**: When deployed on GitHub Pages (`VITE_STATIC_MODE=true`), `apiFetch` routes analytical queries transparently to the client-side engine operating over the daily GitHub Actions synced snapshot (`public/data/static-snapshot.json`), while calling the CORS-enabled European Commission ESCO API directly and persisting saved career analyses in `localStorage`.

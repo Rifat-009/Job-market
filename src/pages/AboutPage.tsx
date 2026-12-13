@@ -100,9 +100,12 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: PageId) => void }
           </section>
 
           <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-3">
-            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Documentation Included</h2>
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">Author &amp; Project Credits</h2>
+            <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+              Designed, engineered, and maintained by <strong className="text-slate-900 dark:text-slate-100">Arafatullah Rifat</strong> (<a href="mailto:arafatullahrifat09@gmail.com" className="text-blue-700 dark:text-blue-400 hover:underline">arafatullahrifat09@gmail.com</a>).
+            </p>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              This repository includes full engineering documentation under <code className="font-mono">/docs</code> and root <code className="font-mono">README.md</code> covering architecture, database schema, API specification, data sources, methodology, setup, and automated unit tests.
+              Full engineering documentation is included under <code className="font-mono">/docs</code> (<code className="font-mono">ARCHITECTURE.md</code>, <code className="font-mono">DATA_METHODOLOGY.md</code>, <code className="font-mono">DEPLOYMENT.md</code>) and <code className="font-mono">README.md</code>, with automated daily GitHub Pages deployment via GitHub Actions.
             </p>
             <div className="pt-2 flex flex-wrap gap-2">
               <button

@@ -7,6 +7,8 @@
     "dev": "tsx server.ts",
     "start": "node server.ts",
     "build": "vite build",
+    "snapshot": "tsx scripts/export-static-snapshot.ts",
+    "build:pages": "VITE_STATIC_MODE=true vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
