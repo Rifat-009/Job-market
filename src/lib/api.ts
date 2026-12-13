@@ -19,8 +19,8 @@ export async function apiFetch<T>(url: string, options?: RequestInit): Promise<T
       },
     });
     const contentType = res.headers.get('content-type') || '';
-    // On static hosts (e.g., GitHub Pages without VITE_STATIC_MODE), /api/* returns 404 HTML
-    if (!res.ok && res.status === 404 && !contentType.includes('application/json') && url.startsWith('/api/')) {
+    // On static hosts (e.g., GitHub Pages or SPA 404 fallback), /api/* returns HTML instead of JSON
+    if (!contentType.includes('application/json') && url.startsWith('/api/')) {
       return handleStaticApiRequest<T>(url, options);
     }
     const data = await res.json().catch(() => null);

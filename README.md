@@ -1,15 +1,17 @@
 # Job Market Intelligence — Global & Bangladesh Career Analytics Platform
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-059669?style=flat-square&logo=githubpages&logoColor=white)](https://rifat-009.github.io/Job-market/)
 [![React 19](https://img.shields.io/badge/React-19-1D4ED8?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-Express%20%2B%20SQLite-0D9488?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Live Free APIs](https://img.shields.io/badge/Live%20Public%20APIs-17%20Connected-059669?style=flat-square)](#integrated-live-data-sources)
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Auto%20Deploy%20%2B%20Daily%20Sync-111827?style=flat-square&logo=github)](./.github/workflows/deploy-pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-475569?style=flat-square)](./LICENSE)
 
 A production-grade, full-stack labor-market and career analytics platform I designed and engineered to benchmark **Bangladesh (`BGD`)** against major international economies (**United States, United Kingdom, Germany, Canada, Australia, and India**).
 
 Every metric in the platform is computed strictly from **real, live public APIs** and **official macroeconomic statistical databases**—never fabricated or guessed—combining **17 zero-key public data pipelines**, a normalized **SQLite relational warehouse**, **transparent BDT/USD currency conversion**, **O*NET & live European Commission ESCO competency standards**, and **automated daily GitHub Pages deployment**.
+
+**Live Interactive App:** [https://rifat-009.github.io/Job-market/](https://rifat-009.github.io/Job-market/)
 
 ![Job Market Intelligence Executive Overview](docs/images/overview-dashboard.jpg)
 
@@ -20,8 +22,9 @@ Every metric in the platform is computed strictly from **real, live public APIs*
 | Deployment Mode | Hosting Target | Capabilities | Data Freshness |
 | :--- | :--- | :--- | :--- |
 | **Static Live Web App** | **GitHub Pages** (`.github/workflows/deploy-pages.yml`) | All 11 interactive pages, Bangladesh & Global filters, BDT/USD salary charts, Job Explorer search & pagination, Career Skills Analyzer, live ESCO API lookup, CSV & Excel exports | Auto-synced **daily at 06:00 UTC** via GitHub Actions across all 17 free live APIs |
-| **Full-Stack Server** | Local Node.js / Cloud Run / Render / Railway | Everything above **plus** live 6-hour background auto-sync, SQLite persistence, Historical CSV Importer, and server-side Gemini synthesis (Executive Briefs, Market Q&A, 8-Week Career Roadmaps) | Real-time startup sync + background refresh every 6 hours |
+| **Full-Stack Server** | Local Node.js / Cloud Run / Render / Railway | Everything above **plus** live 6-hour background auto-sync, SQLite persistence, Historical CSV Importer, and server-side grounded synthesis (Executive Briefs, Market Q&A, 8-Week Career Roadmaps) | Real-time startup sync + background refresh every 6 hours |
 
+> **Deploy to GitHub Pages in 60 seconds:** Push to the `main` branch and open **Settings → Pages → Source: GitHub Actions**. The workflow automatically installs dependencies, runs unit tests & TypeScript validation, syncs all 17 free public APIs (with verified snapshot fallback), builds with the repository's exact base path, and deploys live. See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for full instructions.
 
 ---
 
@@ -94,8 +97,8 @@ For full validation rules, salary bounds, and statistical formulas, see [`docs/D
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/Rifat-009/Job-market.git
+cd Job-market
 
 # 2. Install dependencies
 npm install
@@ -133,9 +136,9 @@ npm run build:pages  # Build static GitHub Pages bundle
 ## Author & Contributions
 
 **Arafatullah Rifat**  
-Creator, Full-Stack Engineer & Data Analytics Architect 
-Bsc in CSE,AIUB
-Contact: [arafatullahrifat09@gmail.com](mailto:arafatullahrifat09@gmail.com)
+Creator, Full-Stack Engineer & Data Analytics Architect  
+B.Sc. in Computer Science & Engineering (CSE), American International University-Bangladesh (AIUB)  
+GitHub: [@Rifat-009](https://github.com/Rifat-009) · Email: [arafatullahrifat09@gmail.com](mailto:arafatullahrifat09@gmail.com)
 
 ### Key Engineering Contributions
 - **End-to-End Platform Architecture**: Designed and implemented the full 11-module React 19 + TypeScript analytics interface, Node.js/Express REST API, and normalized SQLite data warehouse.

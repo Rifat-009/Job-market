@@ -13,26 +13,23 @@ Because GitHub Pages serves static assets, this repository includes:
 
 ### Step-by-Step Activation
 
-1. **Create a GitHub repository** and push the project to the `main` branch:
+1. **Push the repository to the `main` branch**:
    ```bash
-   git init
    git add .
-   git commit -m "Initial commit: Job Market Intelligence Platform"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
+   git commit -m "fix: configure resilient GitHub Pages deployment workflow"
+   git push origin main
    ```
 
 2. **Enable GitHub Pages via GitHub Actions**:
-   - Open your repository on GitHub.
+   - Open your repository on GitHub (`https://github.com/Rifat-009/Job-market`).
    - Navigate to **Settings → Pages**.
-   - Under **Build and deployment → Source**, select **GitHub Actions**.
+   - Under **Build and deployment → Source**, select **GitHub Actions** (do **not** use "Deploy from a branch").
 
-3. **Run or monitor the deployment workflow**:
+3. **Monitor the deployment workflow**:
    - Open the **Actions** tab and select **Deploy Live App to GitHub Pages**.
-   - Once the job completes (~2 minutes), your live application is accessible at:
+   - The workflow automatically detects your repository name (even if you rename it later), runs unit tests and TypeScript checks, refreshes live data from all 17 free APIs (with verified snapshot protection), builds the static bundle, and publishes to:
      ```text
-     https://<your-username>.github.io/<your-repo>/
+     https://rifat-009.github.io/Job-market/
      ```
    - You can also trigger a fresh live data sync anytime using the **Run workflow** button in GitHub Actions.
 

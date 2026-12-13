@@ -111,13 +111,18 @@ let snapshotPromise: Promise<StaticSnapshot> | null = null;
 
 async function loadSnapshot(): Promise<StaticSnapshot> {
   if (!snapshotPromise) {
-    const base = import.meta.env.BASE_URL || '/';
+    const base = import.meta.env?.BASE_URL || '/';
     const normalizedBase = base.endsWith('/') ? base : `${base}/`;
     const url = `${normalizedBase}data/static-snapshot.json`;
-    snapshotPromise = fetch(url).then(async (res) => {
-      if (!res.ok) throw new Error(`Unable to load static data snapshot (${res.status}).`);
-      return (await res.json()) as StaticSnapshot;
-    });
+    snapshotPromise = fetch(url)
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`Unable to load static data snapshot (${res.status}).`);
+        return (await res.json()) as StaticSnapshot;
+      })
+      .catch((err) => {
+        snapshotPromise = null;
+        throw err;
+      });
   }
   return snapshotPromise;
 }

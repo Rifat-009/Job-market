@@ -91,7 +91,7 @@ export function OverviewPage({
       <PageHeader
         meta="Global & Bangladesh Labor Intelligence"
         title="Job Market Overview"
-        description="Calculated directly from 16 live free public APIs — including active Bangladesh corporate openings, global job boards, World Bank, U.S. BLS, and Eurostat labor indicators — with automatic scheduled real-world refresh."
+        description="Calculated directly from 17 live free public APIs — including BDJobs.com Bangladesh, Dhaka corporate boards, global job boards, World Bank, U.S. BLS, and Eurostat labor indicators — with automatic scheduled real-world refresh."
         actions={
           <>
             <button

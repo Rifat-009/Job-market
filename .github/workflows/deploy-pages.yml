@@ -19,6 +19,7 @@ concurrency:
 
 jobs:
   build-and-deploy:
+    timeout-minutes: 15
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -31,10 +32,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
 
       - name: Run unit tests & TypeScript check
         run: |
@@ -44,18 +49,32 @@ jobs:
       - name: Sync all 17 free live public APIs & export static snapshot
         run: npm run snapshot -- --sync
 
+      - name: Setup GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
       - name: Build production bundle for GitHub Pages
         env:
           VITE_STATIC_MODE: 'true'
-          VITE_BASE_PATH: '/${{ github.event.repository.name }}/'
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
         run: |
-          npm run build
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          OWNER_NAME="${GITHUB_REPOSITORY%%/*}"
+          if [ -n "$PAGES_BASE_PATH" ]; then
+            BASE_PATH="${PAGES_BASE_PATH%/}/"
+          elif echo "$PAGES_ORIGIN" | grep -qi '\.github\.io$' && [ "$(echo "$REPO_NAME" | tr '[:upper:]' '[:lower:]')" != "$(echo "${OWNER_NAME}.github.io" | tr '[:upper:]' '[:lower:]')" ]; then
+            BASE_PATH="/${REPO_NAME}/"
+          else
+            BASE_PATH="/"
+          fi
+          echo "Building GitHub Pages bundle with VITE_BASE_PATH=$BASE_PATH"
+          VITE_BASE_PATH="$BASE_PATH" npm run build
           cp dist/index.html dist/404.html
           touch dist/.nojekyll
-
-      - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
