@@ -142,7 +142,7 @@ export function SkillsAnalyticsPage({ filterOptions }: { filterOptions: FilterOp
           ))}
         </div>
 
-        <div className="flex flex-wrap items-end gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
           <FilterSelect
             label="Country"
             value={country}
@@ -153,40 +153,42 @@ export function SkillsAnalyticsPage({ filterOptions }: { filterOptions: FilterOp
               ...(filterOptions?.countries || []).map((c) => ({ value: c.country_code, label: `${c.country_name} (${c.job_count})` })),
             ]}
           />
-        <FilterSelect
-          label="Industry"
-          value={industry}
-          onChange={setIndustry}
-          options={[
-            { value: 'ALL', label: 'All Industries' },
-            ...(filterOptions?.industries || []).map((i) => ({ value: i.name, label: i.name })),
-          ]}
-        />
-        <FilterSelect
-          label="Occupation"
-          value={occupation}
-          onChange={setOccupation}
-          options={[
-            { value: 'ALL', label: 'All Occupations' },
-            ...(filterOptions?.occupations || []).map((o) => ({ value: o.name, label: o.name })),
-          ]}
-        />
-        <label className="flex flex-col gap-1 min-w-[145px]">
-          <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Posted Since</span>
-          <input
-            type="date"
-            value={dateFrom}
-            onChange={(e) => setDateFrom(e.target.value)}
-            className="h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+          <FilterSelect
+            label="Industry"
+            value={industry}
+            onChange={setIndustry}
+            options={[
+              { value: 'ALL', label: 'All Industries' },
+              ...(filterOptions?.industries || []).map((i) => ({ value: i.name, label: i.name })),
+            ]}
           />
-        </label>
-        <button
-          type="button"
-          onClick={resetFilters}
-          className="h-10 px-3.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap"
-        >
-          Reset Filters
-        </button>
+          <FilterSelect
+            label="Occupation"
+            value={occupation}
+            onChange={setOccupation}
+            options={[
+              { value: 'ALL', label: 'All Occupations' },
+              ...(filterOptions?.occupations || []).map((o) => ({ value: o.name, label: o.name })),
+            ]}
+          />
+          <div className="flex items-end gap-2 min-w-0">
+            <label className="flex flex-col gap-1 min-w-0 flex-1">
+              <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Posted Since</span>
+              <input
+                type="date"
+                value={dateFrom}
+                onChange={(e) => setDateFrom(e.target.value)}
+                className="h-10 w-full min-w-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              />
+            </label>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="h-10 px-3 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap shrink-0"
+            >
+              Reset
+            </button>
+          </div>
         </div>
       </div>
 

@@ -6,8 +6,10 @@ import {
   classifyOccupation,
   computeDedupHash,
   convertToAnnualUSD,
+  extractExperienceLevel,
   extractSkillsFromText,
   normalizeCountry,
+  normalizeRemoteType,
   parseSalaryString,
   sanitizeCsvCell,
   sanitizeExternalUrl,
@@ -34,7 +36,7 @@ test('normalizeCountry maps Bangladesh, focus countries, and worldwide accuratel
   assert.equal(normalizeCountry('Worldwide').country_code, 'WLD');
 });
 
-test('parseSalaryString and validateSalaryValues handle periods and reject implausible outliers', () => {
+test('parseSalaryString and validateSalaryValues handle periods, BDJobs BDT Tk. ranges, and reject implausible outliers', () => {
   const annual = parseSalaryString('$90k - $120k / year');
   assert.equal(annual.salary_currency, 'USD');
   assert.equal(annual.salary_period, 'annual');
@@ -44,6 +46,24 @@ test('parseSalaryString and validateSalaryValues handle periods and reject impla
   const hourly = parseSalaryString('$45/hr');
   assert.equal(hourly.salary_period, 'hourly');
   assert.equal(hourly.salary_min, 45);
+
+  const bdMonthly = parseSalaryString('Tk. 70000 - 100000 (Monthly)');
+  assert.equal(bdMonthly.salary_currency, 'BDT');
+  assert.equal(bdMonthly.salary_period, 'monthly');
+  assert.equal(bdMonthly.salary_min, 70000);
+  assert.equal(bdMonthly.salary_max, 100000);
+
+  const bdIntern = parseSalaryString('Tk. 6000 - 7000 (Monthly)');
+  assert.equal(bdIntern.salary_currency, 'BDT');
+  assert.equal(bdIntern.salary_period, 'monthly');
+  assert.equal(bdIntern.salary_min, 6000);
+  assert.equal(bdIntern.salary_max, 7000);
+
+  // Experience & onsite checks for Bangladesh listings
+  assert.equal(extractExperienceLevel('Data Engineer', '5 to 10 years'), 'Senior');
+  assert.equal(extractExperienceLevel('Software Developer', '1 to 3 years'), 'Entry / Junior');
+  assert.equal(extractExperienceLevel('IT Manager', 'At least 12 years'), 'Lead / Executive');
+  assert.equal(normalizeRemoteType(false, 'Anywhere in Bangladesh', 'Field Officer'), 'Onsite');
 
   // Implausible annual USD value (e.g., 50 USD/year) should be rejected
   assert.equal(validateSalaryValues(50, 60, 'USD', 'annual'), null);

@@ -571,7 +571,7 @@ export function getCountryComparisonAnalytics(countryCodes: string[]) {
     methodology: {
       officialSource: 'World Bank Open Data (WDI / ILO Modeled), U.S. Bureau of Labor Statistics (BLS), and Eurostat',
       jobAdsSources:
-        'SmartRecruiters (incl. Bangladesh: foodpanda/Delivery Hero BD, Avery Dennison BD, H&M Group BD, ShopUp BD, Primark BD), Jobicy, Remotive, Arbeitnow, Himalayas, RemoteOK, Working Nomads, We Work Remotely, Greenhouse, Lever, Ashby, and imported Historical CSVs',
+        'BDJobs.com (Bangladesh domestic jobs & disclosed BDT salaries), SmartRecruiters (incl. Bangladesh: foodpanda/Delivery Hero BD, Avery Dennison BD, H&M Group BD, ShopUp BD, Primark BD), Jobicy, Remotive, Arbeitnow, Himalayas, RemoteOK, Working Nomads, We Work Remotely, Greenhouse, Lever, Ashby, and imported Historical CSVs',
       exchangeRateDate: primaryDate,
       exchangeRateSource: primarySource,
       separationNote:
@@ -629,12 +629,32 @@ export function getSalaryAnalytics(filters: JobFilterParams & { displayCurrency?
     db.prepare(`SELECT COUNT(*) AS count FROM jobs j ${where.sql}`).get(...where.params) as { count: number }
   ).count;
 
+  const periodMultiplier: Record<'annual' | 'monthly' | 'weekly' | 'hourly', number> = {
+    annual: 1,
+    monthly: 12,
+    weekly: 52,
+    hourly: 2080,
+  };
+
   const observations = rawRows
     .map((r) => {
+      const origCurrency = r.salary_currency.toUpperCase();
+      const maxRaw = r.salary_max ?? r.salary_min;
+      if (origCurrency === effectiveCurrency) {
+        const mult = periodMultiplier[r.salary_period] ?? 1;
+        const annualMinDisplay = Math.round(r.salary_min * mult);
+        const annualMaxDisplay = Math.round(maxRaw * mult);
+        return {
+          ...r,
+          annualMinDisplay,
+          annualMaxDisplay,
+          annualMidDisplay: Math.round((annualMinDisplay + annualMaxDisplay) / 2),
+        };
+      }
       const minUsd = convertToAnnualUSD(r.salary_min, r.salary_currency, r.salary_period, ratesFromUsd);
-      const maxUsd = convertToAnnualUSD(r.salary_max ?? r.salary_min, r.salary_currency, r.salary_period, ratesFromUsd);
+      const maxUsd = convertToAnnualUSD(maxRaw, r.salary_currency, r.salary_period, ratesFromUsd);
       if (minUsd === null || maxUsd === null) return null;
-      const midUsd = Math.round((minUsd + maxUsd) / 2);
+      const midUsd = (minUsd + maxUsd) / 2;
       return {
         ...r,
         annualMinDisplay: Math.round(minUsd * displayRate),
@@ -1410,7 +1430,7 @@ export function getCalculatedInsights(filters: JobFilterParams) {
       sampleSize: overview.kpis.totalJobs,
       method: '(Matching job records mentioning skill / Total eligible job records in filter scope) × 100',
       sourceReference:
-        'SmartRecruiters (incl. Bangladesh), Jobicy, Remotive, Arbeitnow, Himalayas, RemoteOK, Working Nomads, We Work Remotely, Greenhouse, Lever, Ashby, and imported CSV datasets',
+        'BDJobs.com (Bangladesh), SmartRecruiters (incl. Bangladesh), Jobicy, Remotive, Arbeitnow, Himalayas, RemoteOK, Working Nomads, We Work Remotely, Greenhouse, Lever, Ashby, and imported CSV datasets',
     });
   }
 

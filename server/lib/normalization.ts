@@ -236,14 +236,24 @@ export function normalizeEmploymentType(rawType: string | null | undefined): str
 
 export function extractExperienceLevel(title: string, hint?: string | null): string {
   const combined = `${hint || ''} ${title}`.toLowerCase();
-  if (/\b(intern|internship|trainee|graduate|entry[\s-]?level|junior|jr\.?|associate)\b/.test(combined)) {
+  if (/\b(intern|internship|trainee|graduate|fresher|entry[\s-]?level|junior|jr\.?|associate)\b/.test(combined)) {
     return 'Entry / Junior';
   }
-  if (/\b(vp|vice president|director|head of|chief|cto|cfo|ceo|principal|staff|distinguished)\b/.test(combined)) {
+  const yearMatch = hint ? hint.toLowerCase().match(/(?:at least\s+)?(\d+)\s*(?:to|-|–|\+)?\s*(?:\d+\s*)?years?/i) : null;
+  const minYears = yearMatch ? Number(yearMatch[1]) : null;
+  if (
+    /\b(vp|vice president|director|head of|chief|cto|cfo|ceo|principal|staff|distinguished)\b/.test(combined) ||
+    (minYears !== null && Number.isFinite(minYears) && minYears >= 10)
+  ) {
     return 'Lead / Executive';
   }
   if (/\b(senior|sr\.?|lead|manager|architect)\b/.test(combined)) {
     return 'Senior';
+  }
+  if (minYears !== null && Number.isFinite(minYears)) {
+    if (minYears >= 5) return 'Senior';
+    if (minYears <= 1) return 'Entry / Junior';
+    return 'Mid-Level';
   }
   return 'Mid-Level';
 }
@@ -251,8 +261,14 @@ export function extractExperienceLevel(title: string, hint?: string | null): str
 export function normalizeRemoteType(isRemoteFlag: boolean | null | undefined, location: string | null | undefined, title: string): string {
   const text = `${location || ''} ${title}`.toLowerCase();
   if (/\bhybrid\b/.test(text)) return 'Hybrid';
-  if (isRemoteFlag === true || /\b(remote|worldwide|anywhere|homeoffice|work from home)\b/.test(text)) return 'Remote';
-  if (isRemoteFlag === false) return 'Onsite';
+  if (isRemoteFlag === true) return 'Remote';
+  if (isRemoteFlag === false) {
+    if (/\b(remote|homeoffice|work from home)\b/.test(text)) return 'Remote';
+    return 'Onsite';
+  }
+  if (/\b(remote|worldwide|homeoffice|work from home)\b/.test(text) || (/\banywhere\b/.test(text) && !/\banywhere in\b/.test(text))) {
+    return 'Remote';
+  }
   return 'Onsite';
 }
 
@@ -276,17 +292,27 @@ export function parseSalaryString(raw: string | null | undefined): ParsedSalary 
   else if (/\bcad\b|c\$/i.test(text)) currency = 'CAD';
   else if (/\baud\b|a\$/i.test(text)) currency = 'AUD';
   else if (/\binr\b|₹/i.test(text)) currency = 'INR';
-  else if (/\bbdt\b|৳|taka/i.test(text)) currency = 'BDT';
+  else if (/\bbdt\b|\btk\.?\b|৳|taka/i.test(text)) currency = 'BDT';
 
   if (!currency) {
     return { salary_min: null, salary_max: null, salary_currency: null, salary_period: null, original_salary_text: text };
   }
 
   let period: 'annual' | 'monthly' | 'weekly' | 'hourly' = 'annual';
-  if (/\/hr|\bhour(ly)?\b|\bp\.?h\.?\b/i.test(text)) period = 'hourly';
-  else if (/\/wk|\bweek(ly)?\b/i.test(text)) period = 'weekly';
-  else if (/\/mo|\bmonth(ly)?\b|\bp\.?m\.?\b/i.test(text)) period = 'monthly';
-  else if (/\/yr|\byear(ly)?\b|\bannual(ly)?\b|\bp\.?a\.?\b/i.test(text)) period = 'annual';
+  let explicitPeriod = false;
+  if (/\/hr|\bhour(ly)?\b|\bp\.?h\.?\b/i.test(text)) {
+    period = 'hourly';
+    explicitPeriod = true;
+  } else if (/\/wk|\bweek(ly)?\b/i.test(text)) {
+    period = 'weekly';
+    explicitPeriod = true;
+  } else if (/\/mo|\bmonth(ly)?\b|\bp\.?m\.?\b/i.test(text)) {
+    period = 'monthly';
+    explicitPeriod = true;
+  } else if (/\/yr|\byear(ly)?\b|\bannual(ly)?\b|\bp\.?a\.?\b/i.test(text)) {
+    period = 'annual';
+    explicitPeriod = true;
+  }
 
   const matches = [...text.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(k)?/gi)];
   const values: number[] = [];
@@ -303,6 +329,10 @@ export function parseSalaryString(raw: string | null | undefined): ParsedSalary 
 
   const minVal = Math.min(...values.slice(0, 2));
   const maxVal = values.length > 1 ? Math.max(...values.slice(0, 2)) : minVal;
+
+  if (!explicitPeriod && currency === 'BDT' && maxVal <= 250000) {
+    period = 'monthly';
+  }
 
   // Validate plausible ranges so garbage numbers (e.g., "401k" or "2 years") are excluded
   const validated = validateSalaryValues(minVal, maxVal, currency, period);
@@ -334,8 +364,8 @@ export function validateSalaryValues(
   const limits: Record<string, [number, number]> = {
     hourly: isHighDenom ? [100, 50000] : [5, 500],
     weekly: isHighDenom ? [2000, 1000000] : [150, 20000],
-    monthly: isHighDenom ? [8000, 5000000] : [500, 80000],
-    annual: isHighDenom ? [100000, 60000000] : [8000, 1200000],
+    monthly: isHighDenom ? [4000, 5000000] : [500, 80000],
+    annual: isHighDenom ? [48000, 60000000] : [8000, 1200000],
   };
 
   const [low, high] = limits[period];

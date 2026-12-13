@@ -144,7 +144,7 @@ export function GlobalMarketPage({ filterOptions }: { filterOptions: FilterOptio
           ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-3 items-end">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3 items-end">
           <FilterSelect
             label="Country"
             value={country}

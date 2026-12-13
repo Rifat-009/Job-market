@@ -393,3 +393,42 @@ export interface SourcesStatusResponse {
     count: number;
   };
 }
+
+export interface MarketBriefResponse {
+  generatedAt: string;
+  model: string;
+  scopeLabel: string;
+  sampleSize: number;
+  executiveSummary: string;
+  keyOpportunities: string[];
+  compensationTakeaway: string;
+  skillPriorities: string[];
+  risksAndCaveats: string;
+}
+
+export interface CareerRoadmapResponse {
+  generatedAt: string;
+  model: string;
+  career: string;
+  countryCode: string;
+  coveragePct: number;
+  readinessAssessment: string;
+  priorityMilestones: Array<{
+    phase: string;
+    focusSkills: string[];
+    actionPlan: string;
+    portfolioDeliverable: string;
+  }>;
+  marketStrategy: string;
+  interviewTopics: string[];
+}
+
+export interface MarketQuestionResponse {
+  generatedAt: string;
+  model: string;
+  question: string;
+  answer: string;
+  citedMetrics: string[];
+  scopeSampleSize: number;
+}
+

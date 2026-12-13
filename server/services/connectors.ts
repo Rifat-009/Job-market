@@ -1520,6 +1520,194 @@ export async function syncAshbyBoards(): Promise<SyncResult> {
   }
 }
 
+// 6f-4. BDJobs.com Public Job Search API (Bangladesh Domestic Jobs & Real Disclosed BDT Salaries)
+const BDJOBS_CATEGORY_MAP: Record<number, string> = {
+  1: 'Finance & Accounting',
+  2: 'Banking & Financial Services',
+  3: 'Supply Chain & Operations',
+  4: 'Education & Training',
+  5: 'Engineering & Architecture',
+  6: 'Garments & Textile Manufacturing',
+  7: 'HR & Operations Management',
+  8: 'IT & Software Technology',
+  9: 'Marketing & Sales',
+  10: 'Customer Support & Call Center',
+  11: 'Media, Advertising & Design',
+  12: 'NGO & Development Operations',
+  13: 'Research & Consultancy',
+  14: 'Secretary & Administration',
+  15: 'Data Entry & Operations',
+  16: 'Security & Support Services',
+  17: 'Law & Legal Compliance',
+  18: 'Medical & Pharma Healthcare',
+  19: 'Production & Operations',
+  20: 'Hospitality, Travel & Tourism',
+  21: 'Beauty & Wellness Services',
+  22: 'Electrician & Construction Engineering',
+  23: 'Agro & Plant Production',
+  24: 'Commercial & Supply Chain',
+  25: 'Design & Creative UI/UX',
+  28: 'Law & Legal Compliance',
+  78: 'Garments & Textile Manufacturing',
+  83: 'Retail & Sales Operations',
+};
+
+interface BdjobsSearchItem {
+  Jobid?: string | number;
+  jobTitle?: string;
+  companyName?: string;
+  publishDate?: string;
+  deadline?: string;
+  experience?: string;
+  location?: string;
+  jobContext?: string;
+  jobDescription?: string;
+  eduRec?: string;
+  JobType?: string;
+  WorkPlace?: string;
+  Salary?: string;
+  Cat_id?: number | string;
+}
+
+interface BdjobsSearchResponse {
+  statuscode?: string;
+  message?: string;
+  data?: BdjobsSearchItem[];
+  premiumData?: BdjobsSearchItem[];
+}
+
+export async function syncBdjobs(): Promise<SyncResult> {
+  const sourceId = getSourceIdByKey('bdjobs');
+  if (!sourceId) {
+    return {
+      sourceKey: 'bdjobs',
+      status: 'error',
+      recordsReceived: 0,
+      recordsInserted: 0,
+      recordsUpdated: 0,
+      recordsRejected: 0,
+      errorMessage: 'Source missing',
+    };
+  }
+  const logId = startSyncLog(sourceId);
+
+  const queries = [
+    'pg=1&rpp=50&ver=EN&isPro=0',
+    'pg=2&rpp=50&ver=EN&isPro=0',
+    'pg=3&rpp=50&ver=EN&isPro=0',
+    'pg=4&rpp=50&ver=EN&isPro=0',
+    'keyword=Software&pg=1&rpp=50&ver=EN&isPro=0',
+    'keyword=Data&pg=1&rpp=50&ver=EN&isPro=0',
+    'keyword=Developer&pg=1&rpp=50&ver=EN&isPro=0',
+    'keyword=Analyst&pg=1&rpp=50&ver=EN&isPro=0',
+  ];
+
+  const seenIds = new Set<string>();
+  const items: NormalizedJobInput[] = [];
+  const errors: string[] = [];
+
+  try {
+    const settled = await Promise.allSettled(
+      queries.map((qs) =>
+        fetchJsonWithRetry<BdjobsSearchResponse>(
+          `https://api.bdjobs.com/Jobs/api/JobSearch/GetJobSearch?${qs}`,
+          {
+            Origin: 'https://jobs.bdjobs.com',
+            Referer: 'https://jobs.bdjobs.com/',
+          },
+          2
+        )
+      )
+    );
+
+    for (const res of settled) {
+      if (res.status === 'rejected') {
+        errors.push(res.reason instanceof Error ? res.reason.message : String(res.reason));
+        continue;
+      }
+      const rows = [...(res.value.premiumData || []), ...(res.value.data || [])];
+      for (const row of rows) {
+        const jobId = row.Jobid !== undefined && row.Jobid !== null ? String(row.Jobid).trim() : '';
+        const title = (row.jobTitle || '').trim();
+        const company = (row.companyName || '').trim();
+        if (!jobId || !title || !company || seenIds.has(jobId)) continue;
+        seenIds.add(jobId);
+
+        const rawSal = (row.Salary || '').trim();
+        const hasRealSalary =
+          rawSal.length > 0 &&
+          rawSal !== '--' &&
+          !/^negotiable$/i.test(rawSal) &&
+          /\d/.test(rawSal);
+
+        const catIdNum = Number(row.Cat_id);
+        const categoryHint = Number.isFinite(catIdNum) ? BDJOBS_CATEGORY_MAP[catIdNum] || 'Bangladesh Enterprise' : 'Bangladesh Enterprise';
+
+        const expText = row.experience && row.experience.trim() !== 'NA' ? row.experience.trim() : null;
+        const cleanContext = stripHtml(row.jobContext);
+        const cleanDesc = stripHtml(row.jobDescription);
+        const cleanEdu = stripHtml(row.eduRec);
+        const descParts = [
+          cleanContext,
+          cleanDesc,
+          cleanEdu ? `Education: ${cleanEdu}` : '',
+          expText ? `Experience: ${expText}` : '',
+          row.location ? `Location: ${row.location}, Bangladesh` : '',
+        ].filter(Boolean);
+
+        const rawLoc = row.location && row.location.trim() ? `${row.location.trim()}, Bangladesh` : 'Dhaka, Bangladesh';
+        const isHomeRemote = /home|remote/i.test(row.WorkPlace || '');
+
+        items.push({
+          sourceKey: 'bdjobs',
+          externalJobId: jobId,
+          jobTitle: title,
+          companyName: company,
+          rawLocation: rawLoc,
+          countryCodeOverride: 'BGD',
+          countryNameOverride: 'Bangladesh',
+          rawIndustry: categoryHint,
+          rawEmploymentType: row.JobType || 'Full-Time',
+          experienceHint: expText,
+          isRemoteFlag: isHomeRemote,
+          description: descParts.join(' · ') || `${title} at ${company} in ${rawLoc}.`,
+          extraSkillText: `${title} ${categoryHint} ${cleanDesc} ${cleanContext}`,
+          originalSalaryText: hasRealSalary ? rawSal : null,
+          originalJobUrl: `https://jobs.bdjobs.com/jobdetails.asp?id=${encodeURIComponent(jobId)}`,
+          sourcePostedAt: row.publishDate || null,
+          listingStatus: 'active',
+          rawReference: `bdjobs:${jobId}`,
+        });
+      }
+    }
+
+    const stats = persistNormalizedJobs(sourceId, items);
+    const status = items.length > 0 ? (errors.length > 0 ? 'partial' : 'success') : 'error';
+    const result: Omit<SyncResult, 'sourceKey'> = {
+      status,
+      recordsReceived: items.length,
+      recordsInserted: stats.inserted,
+      recordsUpdated: stats.updated,
+      recordsRejected: stats.rejected,
+      errorMessage: errors.length > 0 ? errors.join('; ') : undefined,
+    };
+    finishSyncLog(logId, sourceId, result);
+    return { sourceKey: 'bdjobs', ...result };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    const result: Omit<SyncResult, 'sourceKey'> = {
+      status: 'error',
+      recordsReceived: 0,
+      recordsInserted: 0,
+      recordsUpdated: 0,
+      recordsRejected: 0,
+      errorMessage: msg,
+    };
+    finishSyncLog(logId, sourceId, result);
+    return { sourceKey: 'bdjobs', ...result };
+  }
+}
+
 // 6g. U.S. Bureau of Labor Statistics (BLS Public API v1 — LNS14000000)
 export async function syncBlsIndicators(): Promise<SyncResult> {
   const sourceId = getSourceIdByKey('bls');
@@ -2104,6 +2292,7 @@ const FREE_SYNC_KEYS = [
   'lever',
   'weworkremotely',
   'ashby',
+  'bdjobs',
 ] as const;
 
 export async function runSyncByKey(sourceKey: string): Promise<SyncResult[]> {
@@ -2139,6 +2328,7 @@ export async function runSyncByKey(sourceKey: string): Promise<SyncResult[]> {
         syncLeverBoards(),
         syncWeWorkRemotely(),
         syncAshbyBoards(),
+        syncBdjobs(),
       ];
       // Only run optional credentialed APIs when their credentials exist in env
       if (process.env.ADZUNA_APP_ID?.trim() && process.env.ADZUNA_APP_KEY?.trim()) {
@@ -2189,6 +2379,8 @@ export async function runSyncByKey(sourceKey: string): Promise<SyncResult[]> {
       return [await syncWeWorkRemotely()];
     case 'ashby':
       return [await syncAshbyBoards()];
+    case 'bdjobs':
+      return [await syncBdjobs()];
     case 'adzuna':
       return [await syncAdzuna()];
     case 'usajobs':
@@ -2220,9 +2412,13 @@ export async function syncMissingFreeSources(): Promise<SyncResult[]> {
     db.prepare("SELECT COUNT(DISTINCT indicator_code) AS c FROM labor_indicators WHERE indicator_code NOT LIKE 'BLS.%' AND indicator_code NOT LIKE 'EUROSTAT.%'").get() as { c: number }
   ).c;
 
-  // Refresh SmartRecruiters if any Bangladesh posting has a truncated/short description (< 160 chars)
+  // Refresh SmartRecruiters if any SmartRecruiters Bangladesh posting has a truncated/short description (< 160 chars)
   const shortBdCount = (
-    db.prepare("SELECT COUNT(*) AS c FROM jobs WHERE country_code = 'BGD' AND LENGTH(COALESCE(description, '')) < 160").get() as { c: number }
+    db
+      .prepare(
+        "SELECT COUNT(*) AS c FROM jobs WHERE country_code = 'BGD' AND source_id = (SELECT id FROM data_sources WHERE source_key = 'smartrecruiters') AND LENGTH(COALESCE(description, '')) < 160"
+      )
+      .get() as { c: number }
   ).c;
 
   // Also check if latest sync across free sources is stale beyond AUTO_SYNC_INTERVAL_MINUTES

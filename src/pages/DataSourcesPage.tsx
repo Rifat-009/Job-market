@@ -368,6 +368,7 @@ export function DataSourcesPage({
                           'lever',
                           'weworkremotely',
                           'ashby',
+                          'bdjobs',
                           'worldbank',
                           'bls',
                           'eurostat',
@@ -465,7 +466,7 @@ export function DataSourcesPage({
                     06. Optional Key-Based Connectors (Not Required for Free Setup)
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    The platform runs 100% autonomously on the 16 free public APIs above. These optional connectors activate automatically only if you choose to add API credentials to server environment secrets.
+                    The platform runs 100% autonomously on the 17 free public APIs above. These optional connectors activate automatically only if you choose to add API credentials to server environment secrets.
                   </p>
                 </div>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

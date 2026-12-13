@@ -123,13 +123,13 @@ export function FilterSelect({
   id?: string;
 }) {
   return (
-    <label className="flex flex-col gap-1 min-w-[140px]">
-      <span className="text-xs font-medium text-slate-600 dark:text-slate-400">{label}</span>
+    <label className="flex flex-col gap-1 min-w-0 w-full">
+      <span className="text-xs font-medium text-slate-600 dark:text-slate-400 truncate">{label}</span>
       <select
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+        className="h-10 w-full min-w-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
       >
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>

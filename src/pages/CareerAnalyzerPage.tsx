@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { Bookmark, Check, ExternalLink, Plus, Search, Trash2, X } from 'lucide-react';
+import { Bookmark, Check, ExternalLink, Loader2, Plus, Search, Sparkles, Trash2, X } from 'lucide-react';
 import {
   ChartPanel,
   ErrorBanner,
@@ -12,7 +12,13 @@ import {
   PageHeader,
 } from '../components/ui/DataPrimitives';
 import { apiFetch, CHART_COLORS, downloadCsvFile, downloadExcelFile, formatShortDate } from '../lib/api';
-import type { CareerAnalysisResponse, EscoLookupResponse, FilterOptionsResponse, SavedCareerAnalysis } from '../types/analytics';
+import type {
+  CareerAnalysisResponse,
+  CareerRoadmapResponse,
+  EscoLookupResponse,
+  FilterOptionsResponse,
+  SavedCareerAnalysis,
+} from '../types/analytics';
 
 const CAREER_OPTIONS = [
   'Data Analyst',
@@ -43,6 +49,10 @@ export function CareerAnalyzerPage({ filterOptions }: { filterOptions: FilterOpt
   const [escoData, setEscoData] = useState<EscoLookupResponse | null>(null);
   const [escoLoading, setEscoLoading] = useState(false);
   const [escoError, setEscoError] = useState<string | null>(null);
+
+  const [roadmap, setRoadmap] = useState<CareerRoadmapResponse | null>(null);
+  const [roadmapLoading, setRoadmapLoading] = useState(false);
+  const [roadmapError, setRoadmapError] = useState<string | null>(null);
 
   const runAnalysis = useCallback(async () => {
     setLoading(true);
@@ -86,6 +96,8 @@ export function CareerAnalyzerPage({ filterOptions }: { filterOptions: FilterOpt
 
   useEffect(() => {
     void runAnalysis();
+    setRoadmap(null);
+    setRoadmapError(null);
   }, [runAnalysis]);
 
   useEffect(() => {
@@ -96,6 +108,22 @@ export function CareerAnalyzerPage({ filterOptions }: { filterOptions: FilterOpt
   useEffect(() => {
     void loadSaved();
   }, [loadSaved]);
+
+  const handleGenerateRoadmap = async () => {
+    setRoadmapLoading(true);
+    setRoadmapError(null);
+    try {
+      const res = await apiFetch<CareerRoadmapResponse>('/api/ai/career-roadmap', {
+        method: 'POST',
+        body: JSON.stringify({ career, countryCode, experienceLevel, userSkills }),
+      });
+      setRoadmap(res);
+    } catch (e) {
+      setRoadmapError(e instanceof Error ? e.message : 'Unable to generate career roadmap.');
+    } finally {
+      setRoadmapLoading(false);
+    }
+  };
 
   const toggleSkill = (name: string) => {
     setUserSkills((prev) =>
@@ -466,6 +494,87 @@ export function CareerAnalyzerPage({ filterOptions }: { filterOptions: FilterOpt
               </section>
             </div>
           </div>
+
+          {/* Personalized 8-Week Learning & Application Roadmap */}
+          <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-6 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+              <div>
+                <p className="text-xs font-medium text-blue-700 dark:text-blue-400">
+                  Grounded Skill-Gap Action Plan
+                </p>
+                <h2 className="mt-0.5 text-base font-semibold text-slate-900 dark:text-slate-100">
+                  Personalized 8-Week Career Roadmap
+                </h2>
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                  Builds a phased study plan, portfolio deliverables, and interview prep strictly from your missing skills and live market benchmarks.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => void handleGenerateRoadmap()}
+                disabled={roadmapLoading}
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                {roadmapLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+                <span>{roadmapLoading ? 'Building Roadmap...' : roadmap ? 'Regenerate Roadmap' : 'Generate Roadmap'}</span>
+              </button>
+            </div>
+
+            {roadmapError && (
+              <p className="text-xs text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 rounded-lg px-3 py-2">
+                {roadmapError}
+              </p>
+            )}
+
+            {roadmap ? (
+              <div className="space-y-4">
+                <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                  {roadmap.readinessAssessment}
+                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {roadmap.priorityMilestones.map((m, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 p-4 space-y-2"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-100">{m.phase}</h3>
+                        <span className="text-xs font-mono text-blue-700 dark:text-blue-400">
+                          {m.focusSkills.join(', ')}
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{m.actionPlan}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 pt-1.5 border-t border-slate-200/70 dark:border-slate-800">
+                        <span className="font-medium text-slate-700 dark:text-slate-300">Portfolio artifact:</span>{' '}
+                        {m.portfolioDeliverable}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+                  <div>
+                    <p className="font-semibold text-slate-800 dark:text-slate-200 mb-1">Market &amp; Compensation Strategy</p>
+                    <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{roadmap.marketStrategy}</p>
+                  </div>
+                  <div>
+                    <p className="font-semibold text-slate-800 dark:text-slate-200 mb-1">Key Interview Focus Areas</p>
+                    <ul className="space-y-1 text-slate-600 dark:text-slate-300 list-disc pl-4">
+                      {roadmap.interviewTopics.map((topic, idx) => (
+                        <li key={idx}>{topic}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Click &ldquo;Generate Roadmap&rdquo; to turn your {analysis.missingSkills.length} identified skill gaps for{' '}
+                <strong className="text-slate-700 dark:text-slate-200">{analysis.career}</strong> ({analysis.countryCode}) into a structured 8-week learning and portfolio plan.
+              </p>
+            )}
+          </section>
 
           {/* Live European Commission ESCO Official Competency Reference */}
           <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 sm:p-6 space-y-4">

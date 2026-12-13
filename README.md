@@ -16,10 +16,11 @@ A full-stack interactive career and labor-market analytics platform comparing Ba
 10. **Data Sources & Methodology**: Source provenance registry, protected manual synchronization controls, synchronization audit logs, and a validated Historical Research CSV Importer (for datasets such as Bangladesh Career Bridge / BBS).
 11. **About Platform**: Technical architecture, objectives, and explicit data limitations.
 
-## Integrated Real Data Sources (16 Free Live Public APIs — Zero Keys Required + Auto-Sync)
+## Integrated Real Data Sources (17 Free Live Public APIs — Zero Keys Required + Auto-Sync)
 
 All free sources synchronize automatically on startup and on a configurable background schedule (`ENABLE_AUTO_SYNC=true`, `AUTO_SYNC_INTERVAL_MINUTES=360` in `.env`):
 
+- **BDJobs.com Public Job Search API (Bangladesh)** — Live active domestic **Bangladesh (`BGD`)** job openings across Dhaka, Chattogram, Sylhet, Gazipur, Narayanganj, and nationwide with real employer-disclosed monthly **BDT (`Tk.`)** salary ranges, seniority, and direct links back to BDJobs.com.
 - **SmartRecruiters Public Postings API** — Active corporate openings including live domestic **Bangladesh (`BGD`)** jobs (foodpanda / Delivery Hero BD, Avery Dennison BD, H&M Group BD, ShopUp BD, Primark BD) with full descriptions & extracted skills, plus USA, UK, Germany, Canada, Australia, and India.
 - **Jobicy Public Jobs API** — Active remote listings with disclosed salary ranges, industries, and experience levels.
 - **Remotive Public API** — Active remote listings with categories, tags, and publication dates.
@@ -42,7 +43,7 @@ All free sources synchronize automatically on startup and on a configurable back
 ## Technology Stack
 
 - **Frontend**: React 19, TypeScript, Tailwind CSS v4, Recharts, Lucide Icons
-- **Backend**: Node.js, Express, Zod request validation, server-side API connectors
+- **Backend**: Node.js, Express, Zod request validation, server-side API connectors, server-side `@google/genai` synthesis (`gemini-4-hydrogen`)
 - **Database**: SQLite (`better-sqlite3`, WAL mode, foreign keys, indexed relational tables)
 
 ## Local Setup & Commands

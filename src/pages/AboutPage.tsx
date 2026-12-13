@@ -47,16 +47,16 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: PageId) => void }
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">03. Honest Limitations &amp; Data Ethics</h2>
             <ul className="mt-2.5 space-y-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
               <li>
-                <strong className="text-slate-800 dark:text-slate-200">Sampling bias in free public job APIs:</strong> Public international APIs (SmartRecruiters, Jobicy, Remotive, Arbeitnow, Himalayas, RemoteOK, Working Nomads, We Work Remotely, Greenhouse, Lever, Ashby) emphasize multinational employers and remote-capable roles rather than a full census of every domestic SME.
+                <strong className="text-slate-800 dark:text-slate-200">Sampling bias in free public job APIs:</strong> Public APIs (BDJobs.com, SmartRecruiters, Jobicy, Remotive, Arbeitnow, Himalayas, RemoteOK, Working Nomads, We Work Remotely, Greenhouse, Lever, Ashby) emphasize formal-sector employers and remote-capable roles rather than an exhaustive census of every informal SME.
               </li>
               <li>
-                <strong className="text-slate-800 dark:text-slate-200">Bangladesh local vacancy &amp; labor coverage:</strong> Official Bangladesh macroeconomic labor indicators (16 World Bank WDI/ILO series, including graduate unemployment, total labor force, sectoral shares, GDP per capita, tertiary enrollment, and internet access) sync live from the World Bank API; active Dhaka/Bangladesh corporate openings sync live via SmartRecruiters Public Postings API (foodpanda / Delivery Hero BD, Avery Dennison BD, H&amp;M Group BD, ShopUp BD, Primark BD) with full descriptions; and historical Bangladesh Career Bridge CSV archives (DOI 10.17632/2ff8wp7jm6.1) can be imported legally as historical records.
+                <strong className="text-slate-800 dark:text-slate-200">Bangladesh local vacancy, salary &amp; labor coverage:</strong> Official Bangladesh macroeconomic labor indicators (16 World Bank WDI/ILO series, including graduate unemployment, total labor force, sectoral shares, GDP per capita, tertiary enrollment, and internet access) sync live from the World Bank API; active domestic Bangladesh job openings with real disclosed monthly BDT salary ranges sync live via BDJobs.com Public Job Search API alongside Dhaka corporate openings from SmartRecruiters (foodpanda / Delivery Hero BD, Avery Dennison BD, H&amp;M Group BD, ShopUp BD, Primark BD); and historical Bangladesh Career Bridge CSV archives (DOI 10.17632/2ff8wp7jm6.1) can be imported legally as historical records.
               </li>
               <li>
-                <strong className="text-slate-800 dark:text-slate-200">Salary disclosure sparsity:</strong> Many public job boards omit compensation. Missing or invalid salaries are strictly excluded rather than imputed, and sample size (<code className="font-mono">n</code>) is displayed on every chart.
+                <strong className="text-slate-800 dark:text-slate-200">Salary disclosure sparsity:</strong> Many public job boards omit compensation or mark it Negotiable. Missing or invalid salaries are strictly excluded rather than imputed, and sample size (<code className="font-mono">n</code>) is displayed on every chart.
               </li>
               <li>
-                <strong className="text-slate-800 dark:text-slate-200">Zero-key autonomous refresh:</strong> All 16 free public APIs run out-of-the-box with zero API keys and automatically refresh on a configurable schedule (<code className="font-mono">AUTO_SYNC_INTERVAL_MINUTES=360</code>). Optional Adzuna and USAJOBS connectors are available if you choose to add server secrets later.
+                <strong className="text-slate-800 dark:text-slate-200">Zero-key autonomous refresh:</strong> All 17 free public APIs run out-of-the-box with zero API keys and automatically refresh on a configurable schedule (<code className="font-mono">AUTO_SYNC_INTERVAL_MINUTES=360</code>). Optional Adzuna and USAJOBS connectors are available if you choose to add server secrets later.
               </li>
             </ul>
           </div>
@@ -83,10 +83,14 @@ export function AboutPage({ onNavigate }: { onNavigate: (page: PageId) => void }
                 <dd className="font-medium text-slate-900 dark:text-slate-100 text-right">SQLite (WAL, Foreign Keys, Indexes)</dd>
               </div>
               <div className="py-2 flex justify-between gap-2">
-                <dt className="text-slate-500 dark:text-slate-400">Live Free APIs (16)</dt>
+                <dt className="text-slate-500 dark:text-slate-400">Live Free APIs (17)</dt>
                 <dd className="font-medium text-slate-900 dark:text-slate-100 text-right">
-                  World Bank (16 indicators) · U.S. BLS · Eurostat · ESCO · Frankfurter · SmartRecruiters (BD) · Jobicy · Remotive · Arbeitnow · Himalayas · RemoteOK · Working Nomads · We Work Remotely · Greenhouse · Lever · Ashby
+                  BDJobs.com (Bangladesh) · World Bank (16 indicators) · U.S. BLS · Eurostat · ESCO · Frankfurter · SmartRecruiters (BD) · Jobicy · Remotive · Arbeitnow · Himalayas · RemoteOK · Working Nomads · We Work Remotely · Greenhouse · Lever · Ashby
                 </dd>
+              </div>
+              <div className="py-2 flex justify-between gap-2">
+                <dt className="text-slate-500 dark:text-slate-400">Grounded Synthesis</dt>
+                <dd className="font-medium text-slate-900 dark:text-slate-100 text-right">Server-Side Gemini API (Market Briefs, Q&amp;A &amp; Career Roadmaps)</dd>
               </div>
               <div className="py-2 flex justify-between gap-2">
                 <dt className="text-slate-500 dark:text-slate-400">Security</dt>

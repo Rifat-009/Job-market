@@ -42,6 +42,13 @@ import {
   startAutoSyncScheduler,
   syncMissingFreeSources,
 } from './server/services/connectors.ts';
+import {
+  askMarketQuestion,
+  GeminiServiceError,
+  generateCareerRoadmap,
+  generateMarketBrief,
+  getGeminiStatus,
+} from './server/services/gemini.ts';
 
 initializeDatabase();
 
@@ -314,6 +321,77 @@ app.get('/api/esco/lookup', async (req, res) => {
   }
 });
 
+// ---------- Server-Side Gemini Analytics Synthesis (Database-Grounded) ----------
+
+app.get('/api/ai/status', (_req, res) => {
+  res.json(getGeminiStatus());
+});
+
+const MarketBriefSchema = z.object({
+  country: z.string().max(16).optional(),
+  industry: z.string().max(80).optional(),
+});
+
+app.post('/api/ai/market-brief', async (req, res) => {
+  const parsed = MarketBriefSchema.safeParse(req.body ?? {});
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Invalid filter parameters for market brief.' });
+    return;
+  }
+  try {
+    const brief = await generateMarketBrief({
+      country: parsed.data.country && parsed.data.country !== 'ALL' ? parsed.data.country : undefined,
+      industry: parsed.data.industry && parsed.data.industry !== 'ALL' ? parsed.data.industry : undefined,
+    });
+    res.json(brief);
+  } catch (err) {
+    const status = err instanceof GeminiServiceError ? err.statusCode : 502;
+    res.status(status).json({
+      error: err instanceof Error ? err.message : 'Failed to generate market brief.',
+    });
+  }
+});
+
+app.post('/api/ai/career-roadmap', async (req, res) => {
+  const parsed = CareerAnalyzeSchema.safeParse(req.body ?? {});
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Invalid career roadmap input parameters.' });
+    return;
+  }
+  try {
+    const roadmap = await generateCareerRoadmap(parsed.data);
+    res.json(roadmap);
+  } catch (err) {
+    const status = err instanceof GeminiServiceError ? err.statusCode : 502;
+    res.status(status).json({
+      error: err instanceof Error ? err.message : 'Failed to generate career roadmap.',
+    });
+  }
+});
+
+const AskMarketSchema = z.object({
+  question: z.string().trim().min(4).max(320),
+  country: z.string().max(16).optional(),
+  industry: z.string().max(80).optional(),
+});
+
+app.post('/api/ai/ask', async (req, res) => {
+  const parsed = AskMarketSchema.safeParse(req.body ?? {});
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Please enter a question between 4 and 320 characters.' });
+    return;
+  }
+  try {
+    const result = await askMarketQuestion(parsed.data);
+    res.json(result);
+  } catch (err) {
+    const status = err instanceof GeminiServiceError ? err.statusCode : 502;
+    res.status(status).json({
+      error: err instanceof Error ? err.message : 'Failed to answer labor-market question.',
+    });
+  }
+});
+
 app.get('/api/sources', (_req, res) => {
   res.json({
     ...getSourcesAndSyncStatus(),
@@ -391,6 +469,7 @@ const SyncRequestSchema = z.object({
     'lever',
     'weworkremotely',
     'ashby',
+    'bdjobs',
     'adzuna',
     'usajobs',
   ]),

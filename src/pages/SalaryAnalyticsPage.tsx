@@ -25,6 +25,13 @@ import type { FilterOptionsResponse, SalaryAnalyticsResponse } from '../types/an
 
 const DISPLAY_CURRENCIES = ['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'INR', 'BDT'];
 
+function formatCompactAxisTick(value: number): string {
+  if (!Number.isFinite(value)) return '';
+  if (Math.abs(value) >= 1_000_000) return `${(value / 1_000_000).toFixed(1)}M`;
+  if (Math.abs(value) >= 1_000) return `${Math.round(value / 1_000)}k`;
+  return String(value);
+}
+
 export function SalaryAnalyticsPage({ filterOptions }: { filterOptions: FilterOptionsResponse | null }) {
   const [country, setCountry] = useState('ALL');
   const [occupation, setOccupation] = useState('ALL');
@@ -180,7 +187,7 @@ export function SalaryAnalyticsPage({ filterOptions }: { filterOptions: FilterOp
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 items-end">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 items-end">
           <FilterSelect
             label="Display Currency"
             value={currency}
@@ -277,17 +284,29 @@ export function SalaryAnalyticsPage({ filterOptions }: { filterOptions: FilterOp
             <KpiCard
               label={`Median Annual (${data.displayCurrency})`}
               value={formatCurrency(data.summary.median, data.displayCurrency)}
-              subtext="50th percentile midpoint"
+              subtext={
+                data.summary.median !== null
+                  ? `~${formatCurrency(Math.round(data.summary.median / 12), data.displayCurrency)} / mo · 50th pct`
+                  : '50th percentile midpoint'
+              }
             />
             <KpiCard
               label={`25th Percentile (${data.displayCurrency})`}
               value={formatCurrency(data.summary.p25, data.displayCurrency)}
-              subtext="Lower quartile"
+              subtext={
+                data.summary.p25 !== null
+                  ? `~${formatCurrency(Math.round(data.summary.p25 / 12), data.displayCurrency)} / mo · Lower quartile`
+                  : 'Lower quartile'
+              }
             />
             <KpiCard
               label={`75th Percentile (${data.displayCurrency})`}
               value={formatCurrency(data.summary.p75, data.displayCurrency)}
-              subtext="Upper quartile"
+              subtext={
+                data.summary.p75 !== null
+                  ? `~${formatCurrency(Math.round(data.summary.p75 / 12), data.displayCurrency)} / mo · Upper quartile`
+                  : 'Upper quartile'
+              }
             />
             <KpiCard
               label={`Observed Range (${data.displayCurrency})`}
@@ -306,7 +325,7 @@ export function SalaryAnalyticsPage({ filterOptions }: { filterOptions: FilterOp
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.byOccupation.slice(0, 10)} layout="vertical" margin={{ top: 4, right: 20, left: 10, bottom: 4 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" opacity={0.2} horizontal={false} />
-                    <XAxis type="number" tick={{ fontSize: 11, fill: '#64748b' }} />
+                    <XAxis type="number" tickFormatter={formatCompactAxisTick} tick={{ fontSize: 11, fill: '#64748b' }} />
                     <YAxis type="category" dataKey="name" width={155} tick={{ fontSize: 11, fill: '#64748b' }} />
                     <Tooltip
                       formatter={(val: unknown, _n: unknown, props: { payload?: { sampleSize?: number; min?: number; max?: number } }) => [
@@ -353,7 +372,7 @@ export function SalaryAnalyticsPage({ filterOptions }: { filterOptions: FilterOp
                   <BarChart data={data.byCountry} margin={{ top: 8, right: 16, left: 0, bottom: 20 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" opacity={0.2} />
                     <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#64748b' }} />
-                    <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
+                    <YAxis tickFormatter={formatCompactAxisTick} tick={{ fontSize: 11, fill: '#64748b' }} />
                     <Tooltip
                       formatter={(val: unknown, _n: unknown, props: { payload?: { sampleSize?: number } }) => [
                         `${formatCurrency(Number(val), data.displayCurrency)} (n=${props?.payload?.sampleSize ?? 0})`,
@@ -377,7 +396,7 @@ export function SalaryAnalyticsPage({ filterOptions }: { filterOptions: FilterOp
                   <BarChart data={data.byExperience} margin={{ top: 8, right: 16, left: 0, bottom: 16 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#94a3b8" opacity={0.2} />
                     <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#64748b' }} />
-                    <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
+                    <YAxis tickFormatter={formatCompactAxisTick} tick={{ fontSize: 11, fill: '#64748b' }} />
                     <Tooltip
                       formatter={(val: unknown, _n: unknown, props: { payload?: { sampleSize?: number } }) => [
                         `${formatCurrency(Number(val), data.displayCurrency)} (n=${props?.payload?.sampleSize ?? 0})`,

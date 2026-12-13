@@ -116,7 +116,7 @@ export function OverviewPage({
       {data?.syncInProgress && (
         <div className="rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50/70 dark:bg-blue-950/30 px-4 py-3 text-xs text-blue-800 dark:text-blue-200 flex items-center justify-between gap-3">
           <span>
-            Live synchronization with World Bank (16 indicators), U.S. BLS, Eurostat, Frankfurter ECB, SmartRecruiters (incl. Bangladesh), Jobicy, Remotive, Arbeitnow, Himalayas, RemoteOK, Working Nomads, We Work Remotely, Greenhouse, Lever, and Ashby is currently running. Charts refresh automatically as records arrive.
+            Live synchronization with World Bank (16 indicators), U.S. BLS, Eurostat, Frankfurter ECB, BDJobs.com (Bangladesh), SmartRecruiters (incl. Bangladesh), Jobicy, Remotive, Arbeitnow, Himalayas, RemoteOK, Working Nomads, We Work Remotely, Greenhouse, Lever, and Ashby is currently running. Charts refresh automatically as records arrive.
           </span>
         </div>
       )}
@@ -169,7 +169,7 @@ export function OverviewPage({
           )}
         </div>
 
-        <div className="flex flex-wrap items-end gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
           <FilterSelect
             label="Country"
             value={country}
@@ -183,48 +183,50 @@ export function OverviewPage({
               })),
             ]}
           />
-        <FilterSelect
-          label="Industry"
-          value={industry}
-          onChange={setIndustry}
-          options={[
-            { value: 'ALL', label: 'All Industries' },
-            ...(filterOptions?.industries || []).map((i) => ({
-              value: i.name,
-              label: `${i.name} (${i.count})`,
-            })),
-          ]}
-        />
-        <FilterSelect
-          label="Employment Type"
-          value={employmentType}
-          onChange={setEmploymentType}
-          options={[
-            { value: 'ALL', label: 'All Types' },
-            { value: 'Full-Time', label: 'Full-Time' },
-            { value: 'Part-Time', label: 'Part-Time' },
-            { value: 'Contract', label: 'Contract' },
-            { value: 'Internship', label: 'Internship' },
-          ]}
-        />
-        <label className="flex flex-col gap-1 min-w-[145px]">
-          <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Posted Since</span>
-          <input
-            type="date"
-            value={dateFrom}
-            onChange={(e) => setDateFrom(e.target.value)}
-            className="h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+          <FilterSelect
+            label="Industry"
+            value={industry}
+            onChange={setIndustry}
+            options={[
+              { value: 'ALL', label: 'All Industries' },
+              ...(filterOptions?.industries || []).map((i) => ({
+                value: i.name,
+                label: `${i.name} (${i.count})`,
+              })),
+            ]}
           />
-        </label>
-        {hasActiveFilters && (
-          <button
-            type="button"
-            onClick={resetFilters}
-            className="h-10 px-3.5 text-xs font-medium rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap"
-          >
-            Reset Filters
-          </button>
-        )}
+          <FilterSelect
+            label="Employment Type"
+            value={employmentType}
+            onChange={setEmploymentType}
+            options={[
+              { value: 'ALL', label: 'All Types' },
+              { value: 'Full-Time', label: 'Full-Time' },
+              { value: 'Part-Time', label: 'Part-Time' },
+              { value: 'Contract', label: 'Contract' },
+              { value: 'Internship', label: 'Internship' },
+            ]}
+          />
+          <div className="flex items-end gap-2 min-w-0">
+            <label className="flex flex-col gap-1 min-w-0 flex-1">
+              <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Posted Since</span>
+              <input
+                type="date"
+                value={dateFrom}
+                onChange={(e) => setDateFrom(e.target.value)}
+                className="h-10 w-full min-w-0 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              />
+            </label>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="h-10 px-3 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                Reset
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
